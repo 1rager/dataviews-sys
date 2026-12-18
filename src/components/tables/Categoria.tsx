@@ -4,21 +4,28 @@ import { ChevronRight } from 'lucide-react';
 import { Icone } from '../ui/Icone';
 import './categoria.css';
 
+/** Lê do navegador as categorias que a pessoa deixou abertas da última vez. */
+function lerAbertas(chave: string): Set<string> {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(chave) ?? '[]');
+    return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+  } catch { return new Set(); }
+}
+
 /**
  * Estado de abrir e fechar das categorias de uma lista (Perguntas prontas e Tabelas).
- * - A categoria do item atual começa aberta e se abre de novo quando o item atual muda de categoria.
+ * - Na primeira visita, todas começam recolhidas.
+ * - O que a pessoa abre ou fecha na mão fica guardado no navegador (`chave`) e vale nas próximas visitas.
  * - Durante a busca, todas as categorias com resultado abrem sozinhas; sair da busca devolve o que a pessoa tinha.
- * - O que a pessoa abre ou fecha na mão vale para o modo em que ela está (com ou sem busca).
+ *   O que ela abre ou fecha durante a busca vale só para a busca e não é guardado.
  */
-export function useCategorias(ids: string[], atual: string | undefined, buscando: boolean, chaveBusca: string) {
-  const [manual, setManual] = useState<Set<string>>(() => new Set(atual ? [atual] : []));
+export function useCategorias(chave: string, ids: string[], buscando: boolean, chaveBusca: string) {
+  const [manual, setManual] = useState<Set<string>>(() => lerAbertas(chave));
   const [naBusca, setNaBusca] = useState<Set<string> | null>(null);
 
   useEffect(() => {
-    if (!atual) return;
-    setManual((s) => (s.has(atual) ? s : new Set(s).add(atual)));
-    setNaBusca((s) => (s && !s.has(atual) ? new Set(s).add(atual) : s));
-  }, [atual]);
+    try { localStorage.setItem(chave, JSON.stringify([...manual])); } catch { /* sem armazenamento: vale só nesta visita */ }
+  }, [chave, manual]);
   // Cada busca nova recomeça com tudo aberto.
   useEffect(() => setNaBusca(null), [chaveBusca]);
 

@@ -30,7 +30,7 @@ export function TabelasCampos() {
   // Se a busca esconde a tabela aberta, a primeira que sobrou assume.
   const aberta = familias.some((f) => f.views.some((v) => v.id === atual)) ? atual : familias[0]?.views[0]?.id;
   const view = aberta ? viewPorId.get(aberta) : undefined;
-  const cats = useCategorias(familias.map((f) => f.id), view?.familia, achados !== null, busca);
+  const cats = useCategorias('categorias-tabelas', familias.map((f) => f.id), achados !== null, busca);
   const resultado = view ? achados?.get(view.id) : undefined;
 
   // Quem chega de outra tela (mapa, pergunta pronta) pedindo uma tabela: abre essa, limpando a busca se ela a esconde.

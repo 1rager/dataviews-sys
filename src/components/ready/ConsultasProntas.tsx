@@ -33,7 +33,7 @@ export function ConsultasProntas() {
   const titulo = useRef<HTMLHeadingElement>(null);
   const [trocou, setTrocou] = useState(0);
   const atual = consultas.find((q) => q.id === aberta) ?? consultas[0];
-  const cats = useCategorias(GRUPOS.map((g) => g.id), atual.grupo, false, '');
+  const cats = useCategorias('categorias-prontas', GRUPOS.map((g) => g.id), false, '');
 
   const abrir = (id: string | null) => { despachar({ tipo: 'abrir-pronta', id }); setTrocou((n) => n + 1); };
 
