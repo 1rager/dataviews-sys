@@ -1,0 +1,18 @@
+/* Categoria de lista: título em negrito, um degrau acima do item, com traço embaixo (como as perguntas de Cuidados).
+   Hierarquia: categoria (--tipo-categoria, 17 forte) > item (corpo, 16) > apoio (16 cinza). */
+.cat { border-bottom: 1px solid var(--linha); }
+.cat-titulo { margin: 0; font: var(--tipo-categoria); }
+.cat-botao { display: flex; align-items: center; gap: var(--esp-2); width: 100%; min-height: var(--alvo); padding: var(--esp-2) var(--esp-3); border: 0; background: none; color: var(--texto); font: inherit; text-align: left; cursor: pointer; transition: background var(--dur-toque) var(--ease-move); }
+.cat-botao:hover { background: var(--sup-afundada); }
+.cat-botao:active { background: var(--cinza-200); }
+.cat-botao:focus-visible { outline-offset: -3px; }
+.cat-seta { flex: none; color: var(--cinza-700); transition: transform var(--dur-rapida) var(--ease-move); }
+.cat-botao[data-panel-open] .cat-seta { transform: rotate(90deg); }
+.cat-conta { font: var(--tipo-apoio); color: var(--cinza-700); font-variant-numeric: tabular-nums; }
+.cat-fixo { display: flex; align-items: baseline; gap: var(--esp-2); padding-bottom: var(--esp-2); border-bottom: 1px solid var(--linha-forte); }
+.cat-painel { height: var(--collapsible-panel-height); overflow: hidden; transition: height var(--dur-media) var(--ease-move); }
+.cat-painel[data-starting-style], .cat-painel[data-ending-style] { height: 0; }
+.cat-painel > ul { padding-bottom: var(--esp-2); }
+.cat-todas { align-self: flex-start; min-height: 32px; padding: 0 var(--esp-1); border: 0; background: none; color: var(--cinza-700); font: var(--tipo-rotulo); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color var(--dur-toque) var(--ease-move); }
+.cat-todas:hover { color: var(--texto); }
+@media (pointer: coarse) { .cat-todas { min-height: var(--alvo); } }

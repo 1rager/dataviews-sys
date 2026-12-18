@@ -1,0 +1,90 @@
+/* position: relative prende os textos só para leitor de tela; sem isso eles esticam a página. */
+.cg { position: relative; container-type: inline-size; }
+.cg-grade { display: grid; grid-template-columns: 240px minmax(0, 840px); gap: 48px; align-items: start; padding: 0 32px 64px; }
+
+.cg-indice { position: sticky; top: 0; padding-top: 28px; }
+.cg-indice ul { list-style: none; padding: 0; }
+.cg-indice button { width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--cinza-200); background: none; text-align: left; font: var(--tipo-corpo); }
+.cg-indice button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.cg-secao { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; }
+.cg-secao + .cg-secao { margin-top: 40px; border-top: 1px solid var(--cinza-300); }
+.cg-secao > h2 { font: var(--tipo-pagina); scroll-margin-top: 24px; }
+.cg-secao > h2:focus { outline: none; }
+.cg-secao > p { max-width: 70ch; }
+.cg-destaque { padding: 14px 16px; background: var(--cinza-100); }
+
+.cg-tema { margin-top: var(--esp-4); }
+/* O título do tema usa o desenho de categoria (tables/categoria.css); aqui só o espaço. */
+.cg-tema .cat-fixo { padding-inline: 0; }
+.cg-item { border-bottom: 1px solid var(--cinza-200); }
+.cg-item > summary { position: relative; display: grid; gap: 2px; padding: 12px 36px 12px 0; cursor: pointer; list-style: none; }
+.cg-item > summary::-webkit-details-marker { display: none; }
+.cg-item > summary::after { content: ''; position: absolute; right: 12px; top: 18px; width: 8px; height: 8px; border: solid var(--texto); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--dur-rapida) var(--ease-move); }
+/* A explicação abre e fecha deslizando (onde o navegador sabe animar o <details>; nos outros, abre direto). */
+.cg-item { interpolate-size: allow-keywords; }
+.cg-item::details-content { height: 0; overflow: clip; transition: height var(--dur-media) var(--ease-move), content-visibility var(--dur-media) allow-discrete; }
+.cg-item[open]::details-content { height: auto; }
+.cg-item[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.cg-item > summary:hover .cg-pergunta { text-decoration: underline; text-underline-offset: 3px; }
+.cg-pergunta { font: var(--tipo-corpo); transition: font-weight var(--dur-rapida) var(--ease-move); }
+.cg-item[open] .cg-pergunta { font-weight: var(--peso-forte); }
+.cg-pergunta .selo { margin-left: 8px; }
+.cg-resumo > span { display: inline-flex; align-items: center; gap: 6px; }
+.cg-resumo { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font: var(--tipo-apoio); color: var(--cinza-700); }
+.cg-corpo { display: flex; flex-direction: column; gap: 14px; padding: 6px 0 24px; font: var(--tipo-corpo); }
+.cg-corpo > p { max-width: 76ch; }
+
+/* Ligação em frase: as duas tabelas (português em cima, mono embaixo) e o campo que as liga. */
+.cg-ligacao { display: flex; flex-direction: column; gap: var(--esp-2); max-width: 640px; padding: var(--esp-3) var(--esp-4); border: 1px solid var(--linha); border-radius: var(--raio-2); background: var(--sup-cartao); }
+.cg-ligacao-tabelas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-4); }
+.cg-fio { color: var(--cinza-700); font: var(--tipo-item); }
+.cg-mono { font: var(--tipo-codigo); color: var(--cinza-700); }
+
+.cg-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cg-confirmar { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 14px; border: 1px solid var(--preto); border-radius: var(--raio); }
+.cg-confirmar p { flex: 1 1 100%; }
+
+.cg-faixas { border-top: 1px solid var(--cinza-500); }
+.cg-faixas > div { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--cinza-200); }
+.cg-faixas dt { font: var(--tipo-item); }
+.cg-faixas dt small { display: block; margin-top: 2px; font: var(--tipo-apoio); color: var(--cinza-700); }
+.cg-faixas dd { display: flex; flex-wrap: wrap; gap: 0 20px; align-content: start; }
+.cg-faixa-view { display: inline-flex; align-items: center; gap: 8px; }
+
+.cg-completa > summary { width: fit-content; padding: 6px 0; cursor: pointer; font: var(--tipo-rotulo); text-decoration: underline; text-underline-offset: 3px; }
+.cg table { width: 100%; border-collapse: collapse; font: var(--tipo-apoio); }
+.cg table :is(th, td) { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--cinza-200); text-align: left; vertical-align: top; }
+.cg table thead th { border-bottom-color: var(--cinza-500); }
+.cg-completa tbody th { width: 260px; font: inherit; }
+.cg table.cg-fuso { max-width: 640px; font: var(--tipo-corpo); }
+.cg-fuso caption { padding-bottom: 8px; text-align: left; font: var(--tipo-apoio); color: var(--cinza-700); }
+.cg-fuso thead { font: var(--tipo-rotulo); }
+
+.cg-notas { display: grid; }
+.cg-nota { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--cinza-200); }
+.cg-nota h3 { font: var(--tipo-categoria); }
+.cg-nota h3 .selo { display: block; width: fit-content; margin-top: 6px; }
+.cg-nota > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cg-trecho { display: flex; align-items: stretch; gap: 8px; }
+.cg-trecho pre { flex: 1; min-width: 0; margin: 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--cinza-100); font: var(--tipo-codigo); }
+.cg-trecho .botao { flex: none; }
+
+@container (max-width: 900px) {
+  .cg-grade { grid-template-columns: minmax(0, 1fr); gap: 0; padding-inline: 24px; }
+  .cg-indice { position: static; padding-top: 16px; }
+  .cg-indice ul { columns: 2; column-gap: 24px; }
+  .cg-indice li { break-inside: avoid; }
+}
+@container (max-width: 600px) {
+  .cg-grade { padding-inline: 16px; }
+  .cg-indice ul { columns: auto; }
+  .cg-indice button { padding: 11px 0; }
+  .cg-faixas > div, .cg-nota { grid-template-columns: minmax(0, 1fr); }
+  .cg-completa tbody th { width: 44%; }
+  .cg-trecho { flex-direction: column; }
+  .cg-trecho .botao { align-self: flex-start; }
+}
+@media (pointer: coarse) {
+  .cg-indice button, .cg-completa > summary { min-height: 44px; }
+}

@@ -1,0 +1,151 @@
+/* --escala cresce quando o mapa se afasta: multiplicar por ela mantém o tamanho na tela. */
+.mapa { position: absolute; inset: 0; overflow: clip; container-type: inline-size; background: var(--branco); }
+.mapa .react-flow { --xy-background-color: var(--branco); }
+.mapa .react-flow__attribution { margin: 0; padding: 2px 4px; background: var(--branco); }
+.mapa .react-flow__attribution a { color: var(--cinza-700); }
+
+/* Busca e controles */
+.mapa-topo { position: absolute; z-index: 6; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; padding: 12px 16px; border-bottom: 1px solid var(--cinza-200); background: var(--branco); }
+.mapa-busca { position: relative; width: 340px; }
+.mapa-busca-campo { position: relative; }
+.mapa-busca .campo-texto { display: block; padding-right: 44px; }
+.mapa-busca-limpar { position: absolute; top: 0; right: 0; width: 40px; height: 100%; display: grid; place-items: center; border: 0; background: none; }
+.mapa-busca-limpar:hover { background: var(--cinza-100); }
+.mapa-busca-texto { min-width: 0; overflow-wrap: anywhere; }
+.mapa-busca-resultado {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 6px 12px; border: 1px solid var(--cinza-500); border-radius: var(--raio); background: var(--branco); font: var(--tipo-apoio);
+}
+.mapa-busca-resultado .botao-texto { flex: none; min-height: 28px; }
+.mapa-controles { display: flex; flex-wrap: wrap; gap: 8px; }
+.mapa-controles .botao { white-space: nowrap; }
+.mapa-zoom { display: flex; align-items: center; border: 1px solid var(--cinza-500); border-radius: var(--raio); background: var(--branco); }
+.mapa-zoom .botao { width: 40px; min-height: 38px; padding: 0; border: 0; background: none; }
+.mapa-zoom .botao:hover { background: var(--cinza-100); }
+.mapa-zoom-nivel { width: 48px; text-align: center; font: var(--tipo-rotulo); font-variant-numeric: tabular-nums; }
+.mapa-dica { align-self: center; font: var(--tipo-rotulo); font-weight: var(--peso-normal); color: var(--cinza-700); }
+@container (max-width: 1140px) { .mapa-dica { display: none; } }
+
+@media (max-width: 900px) {
+  .mapa-topo { bottom: 0; padding: 0; border: 0; background: none; pointer-events: none; }
+  .mapa-topo > * { pointer-events: auto; }
+  .mapa-busca { width: 100%; padding: 8px 16px; border-bottom: 1px solid var(--cinza-200); background: var(--branco); }
+  .mapa-busca-resultado { top: calc(100% - 5px); left: 16px; right: 16px; }
+  .mapa-busca-limpar { width: 44px; }
+  .mapa-busca-resultado .botao-texto { min-height: 44px; }
+  /* Ao alcance do polegar, acima da atribuição do React Flow. */
+  .mapa-controles { position: absolute; bottom: 26px; left: 0; right: 0; justify-content: center; padding: 6px 8px; border-top: 1px solid var(--cinza-200); background: var(--branco); }
+  .mapa-controles .botao { min-height: 44px; padding: 0 10px; }
+  .mapa-zoom .botao { width: 44px; min-height: 44px; margin: -1px 0; padding: 0; }
+}
+
+.familia { position: absolute; z-index: -1; pointer-events: none; }
+.familia-nome { position: absolute; left: 0; right: 0; bottom: calc(100% - var(--titulo) + 16px); font: var(--tipo-pagina); }
+.familia-nome span { display: block; font: var(--tipo-apoio); color: var(--cinza-700); }
+:is([data-leitura='longe'], [data-leitura='minima']) .familia-nome { font-size: clamp(26px, calc(15px * var(--escala)), 44px); }
+
+/* Caixa */
+.react-flow__node-caixa { border: 1px solid var(--caixa-borda); background: var(--branco); cursor: pointer; }
+.react-flow__node-caixa.draggable { cursor: pointer; }
+.react-flow__node-caixa.dragging { cursor: grabbing; }
+.react-flow__node-caixa:focus-visible { outline: calc(3px * var(--escala)) solid var(--laranja-texto); outline-offset: calc(2px * var(--escala)); }
+.caixa-cabecalho { height: calc(var(--cabecalho) - 1px); padding: 8px 12px 0; background: var(--caixa-topo-fundo); color: var(--caixa-topo-texto); }
+.caixa-apelido { font: var(--tipo-item); line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.caixa-nome { font: var(--tipo-rotulo); font-weight: var(--peso-normal); line-height: 18px; }
+.caixa-dbo { color: var(--caixa-topo-apoio); }
+.caixa-resumo { display: flex; align-items: center; gap: 8px; height: 22px; font: var(--tipo-rotulo); font-weight: var(--peso-normal); line-height: 22px; color: var(--caixa-topo-apoio); }
+.caixa-usar { display: flex; align-items: center; gap: 10px; height: var(--usar); padding: 0 12px; border-bottom: 1px solid var(--cinza-200); font: var(--tipo-rotulo); cursor: pointer; }
+.caixa-usar:hover { background: var(--cinza-100); }
+[data-na-consulta] .caixa-usar { background: var(--laranja); color: var(--sobre-laranja); }
+/* O contorno de foco cresce com o mapa, como o da tabela. */
+.caixa-usar input:focus-visible { outline: calc(3px * var(--escala)) solid var(--laranja-texto); outline-offset: calc(2px * var(--escala)); }
+[data-na-consulta] .caixa-usar input { accent-color: var(--sobre-laranja); }
+
+.react-flow__handle.caixa-ancora { left: -1px; top: -1px; width: 0; height: 0; min-width: 0; min-height: 0; border: 0; transform: none; visibility: hidden; }
+
+/* Campos: a altura da linha é a mesma que o cálculo do layout usa */
+.caixa-campos { list-style: none; padding: 0; }
+.campo { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: var(--linha); padding: 0 12px; font: var(--tipo-rotulo); font-weight: var(--peso-normal); line-height: 1; }
+.campo-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+.campo-nome-longo { letter-spacing: -0.3px; }
+.campo-tipo { flex: none; color: var(--cinza-700); }
+.campo-ligado::before, .campo-ligado::after {
+  content: ''; position: absolute; top: 50%; width: calc(7px * var(--ponto, 1)); height: calc(7px * var(--ponto, 1)); border-radius: 50%;
+  background: var(--cinza-700); translate: -50% -50%;
+}
+.campo-ligado::before { left: -0.5px; }
+.campo-ligado::after { left: calc(100% + 0.5px); }
+
+/* Ligações */
+.ligacao { fill: none; stroke: var(--cinza-500); stroke-width: calc(1px * var(--escala)); opacity: 0.7; }
+[data-apagada='true'] .ligacao { stroke: var(--cinza-200); opacity: 1; }
+[data-destaque='true'] .ligacao { stroke: var(--laranja); stroke-width: calc(1.5px + 1px * var(--escala)); opacity: 1; }
+
+/* Estados */
+[data-estado='foco'] { border-color: var(--laranja); box-shadow: 0 0 0 calc(3px * var(--escala)) var(--laranja); }
+[data-estado='foco'] .caixa-cabecalho { background: var(--laranja); color: var(--sobre-laranja); }
+[data-estado='foco'] :is(.caixa-dbo, .caixa-resumo) { color: var(--sobre-laranja); }
+:is([data-estado='foco'], [data-estado='vizinha']) .campo-marcado { background: var(--laranja-fundo); font-weight: var(--peso-forte); }
+:is([data-estado='foco'], [data-estado='vizinha']) .campo-marcado.campo-ligado::before,
+:is([data-estado='foco'], [data-estado='vizinha']) .campo-marcado.campo-ligado::after { background: var(--laranja-texto); }
+[data-encontrada] .campo-marcado { background: var(--preto); color: var(--branco); font-weight: var(--peso-forte); }
+[data-encontrada] .campo-marcado .campo-tipo { color: var(--branco); }
+[data-estado='apagada'] { border-color: var(--cinza-200); color: var(--cinza-700); }
+[data-estado='apagada'] .caixa-cabecalho { background: var(--cinza-100); color: var(--cinza-700); }
+[data-estado='apagada'] :is(.caixa-dbo, .caixa-resumo) { color: var(--cinza-700); }
+[data-estado='apagada'] .campo-ligado::before, [data-estado='apagada'] .campo-ligado::after { background: var(--cinza-300); }
+
+/* De longe: o apelido cresce dentro da caixa, o nome técnico fica pequeno e a lista vira textura.
+   Tipografia: aqui o tamanho depende do zoom (--escala, --letra) e é a única exceção à escala por papéis; entrelinhas fixas acompanham a geometria do cálculo de layout. */
+:is([data-leitura='longe'], [data-leitura='minima']) {
+  --caixa-marcar: min(calc(13px * var(--escala)), 48px);
+  .react-flow__node-caixa { --letra: min(calc(14px * var(--escala)), var(--fonte-max)); --ponto: 1.6; display: flex; flex-direction: column; overflow: clip; overflow-clip-margin: 20px; }
+  .caixa-cabecalho { position: relative; z-index: 1; flex: none; height: auto; min-height: var(--cabecalho); padding: 8px 12px 10px; }
+  .caixa-apelido { font-size: var(--letra); line-height: 1.08; white-space: normal; overflow: visible; }
+  .caixa-nome { font-size: calc(var(--letra) * 0.55); line-height: 1.1; margin-top: 0.1em; }
+  .caixa-resumo { display: none; }
+  .caixa-usar { position: relative; z-index: 1; flex: none; height: var(--usar-longe); padding: 0 12px; gap: 0.5em; font-size: calc(13px * var(--escala)); background: var(--branco); }
+  [data-na-consulta] .caixa-usar { background: var(--laranja); }
+  .caixa-usar input { flex: none; width: var(--caixa-marcar); height: var(--caixa-marcar); margin: 0; }
+  /* Sem espaço para a frase: a caixa de marcar, bem maior, diz o que a faixa faz. */
+  .caixa-usar-texto { display: none; }
+  /* Toque: a faixa nunca fica com menos de 44px na tela. */
+  @media (pointer: coarse) { .caixa-usar { height: max(var(--usar-longe), calc(46px * var(--escala))); } }
+  .caixa-campos { position: absolute; left: 0; right: 0; top: calc(var(--cabecalho) + var(--usar) - 1px); }
+  .campo-nome { color: transparent; background: linear-gradient(var(--cinza-200), var(--cinza-200)) center / 100% 9px no-repeat; user-select: none; }
+  .campo-tipo { visibility: hidden; }
+  /* Nas ligações em destaque, o nome do campo aparece grande, mesmo de longe. */
+  :is([data-estado='foco'], [data-estado='vizinha']) .campo-marcado .campo-nome {
+    position: relative; z-index: 2; padding: 0 0.25em; border-radius: 3px; color: var(--preto); user-select: auto;
+    background: var(--laranja-fundo); font-size: min(calc(12px * var(--escala)), 44px); line-height: 1.1; letter-spacing: 0;
+  }
+}
+/* Tão longe que a caixa de seleção vira um ponto: o clique vale para a tabela inteira. */
+[data-leitura='minima'] .caixa-usar { pointer-events: none; }
+
+/* Aviso de que o mapa mostra só um grupo de tabelas */
+.mapa-recorte { position: absolute; z-index: 5; left: 16px; right: 16px; bottom: 84px; padding: 6px 12px; border: 1px solid var(--cinza-500); border-radius: var(--raio); background: var(--branco); font: var(--tipo-apoio); pointer-events: none; }
+
+/* Movimento: curto, só cor e opacidade. Com movimento reduzido, a regra global zera as durações. */
+.react-flow__node-caixa { transition: border-color var(--dur-rapida) var(--ease-move), box-shadow var(--dur-rapida) var(--ease-move), color var(--dur-rapida) var(--ease-move); }
+.react-flow__node-caixa :is(.caixa-cabecalho, .caixa-usar, .campo) { transition: background-color var(--dur-rapida) var(--ease-move), color var(--dur-rapida) var(--ease-move); }
+.ligacao { transition: stroke var(--dur-rapida) var(--ease-move), opacity var(--dur-rapida) var(--ease-move), stroke-width var(--dur-rapida) var(--ease-move); }
+/* Trocar de perto para longe: o cabeçalho reaparece com um fade (dois nomes de animação, para repetir a cada troca). */
+@keyframes leitura-entra-a { from { opacity: 0.35; } }
+@keyframes leitura-entra-b { from { opacity: 0.35; } }
+[data-troca='a'] :is(.caixa-cabecalho, .familia-nome) { animation: leitura-entra-a var(--dur-media) var(--ease-entra); }
+[data-troca='b'] :is(.caixa-cabecalho, .familia-nome) { animation: leitura-entra-b var(--dur-media) var(--ease-entra); }
+
+/* Ponte: entrou sozinha, só para ligar o que você escolheu */
+[data-ponte] { outline: calc(2px * var(--escala)) dashed var(--laranja); outline-offset: calc(3px * var(--escala)); }
+[data-ponte]:focus-visible { outline-style: solid; }
+.selo-ponte { border-style: dashed; border-color: var(--laranja-texto); color: var(--laranja-texto); }
+
+/* Legenda dispensável */
+.mapa-legenda {
+  position: absolute; z-index: 5; left: 16px; bottom: 28px; display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 12px;
+  border: 1px solid var(--cinza-500); border-radius: var(--raio); background: var(--branco); font: var(--tipo-apoio);
+}
+.mapa-legenda-cor { width: 14px; height: 14px; border-radius: 3px; background: var(--laranja); flex: none; }
+.mapa-legenda-fechar { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--raio); background: none; }
+.mapa-legenda-fechar:hover { background: var(--cinza-100); }

@@ -1,0 +1,198 @@
+:root {
+  /* Paleta da Evolua: laranja, preto e cinza. Laranja significa sempre "escolhido por você". */
+  --laranja: #ed7d31;
+  --laranja-hover: #f29150;
+  --laranja-texto: #a3460b; /* laranja para texto e traço fino sobre branco (contraste AA) */
+  --laranja-fundo: #fdeee4;
+  --laranja-fundo-hover: #fbdfcd;
+  --laranja-borda: #f4b991; /* contorno de "incluída automaticamente" (não é texto) */
+  --preto: #000;
+  --texto: #1c1c1c;
+  --cinza-700: #595959;
+  --cinza-500: #8c8c8c; /* bordas de controles */
+  --cinza-300: #cfcfcf;
+  --cinza-200: #e3e3e3;
+  --cinza-100: #f3f3f3;
+  --branco: #fff;
+  --erro: #9b1c1c;
+  --sobre-laranja: #000; /* texto e sinal sobre o laranja cheio: preto nos dois temas */
+  --caixa-topo-fundo: #000; /* cabeçalho e contorno das caixas do mapa completo */
+  --caixa-topo-texto: #fff;
+  --caixa-topo-apoio: #cfcfcf;
+  --caixa-borda: #000;
+  --veu: rgb(0 0 0 / 0.4); /* véu atrás de gaveta e busca */
+  --sombra-alta: 0 2px 4px rgb(0 0 0 / 0.1), 0 14px 32px rgb(0 0 0 / 0.16);
+  color-scheme: light dark;
+
+  /* Superfícies semânticas */
+  --sup-pagina: #fafafa;
+  --sup-cartao: #fff;
+  --sup-afundada: #f3f3f3;
+  --linha: #e3e3e3;
+  --linha-forte: #8c8c8c;
+
+  /* Tipografia */
+  --fonte-texto: 'Atkinson Hyperlegible Next Variable', Arial, Helvetica, sans-serif;
+  --fonte-codigo: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', Consolas, Menlo, monospace;
+  /* Escala tipográfica por PAPEL (6 tamanhos: 14, 16, 17, 19, 24, 36). Cada token é um atalho `font:` (peso tamanho/entrelinha família):
+     use `font: var(--tipo-secao)`, nunca tamanho, peso ou entrelinha soltos. Detalhes e onde cada papel vale: docs/ARQUITETURA.md. */
+  --tipo-destaque: 700 2.25rem / 1.15 var(--fonte-texto); /* só "O que você quer descobrir?" */
+  --tipo-pagina: 700 1.5rem / 1.2 var(--fonte-texto); /* título da aba ou do painel de detalhe */
+  --tipo-secao: 700 1.1875rem / 1.25 var(--fonte-texto); /* categoria, título de gaveta e de bloco */
+  --tipo-categoria: 700 1.0625rem / 1.3 var(--fonte-texto); /* título de categoria em lista e de bloco recolhível: igual em Perguntas prontas, Tabelas, Cuidados, Detalhe e prateleira do mapa */
+  --tipo-item: 600 1rem / 1.3 var(--fonte-texto); /* subtítulo (todo h3/h4) e nome de tabela */
+  --tipo-corpo: 400 1rem / 1.55 var(--fonte-texto); /* texto corrido, itens de lista, campos */
+  --tipo-apoio: 400 1rem / 1.45 var(--fonte-texto); /* descrição secundária e ajuda: mesmo tamanho do corpo, só muda a cor */
+  --tipo-rotulo: 600 0.875rem / 1.35 var(--fonte-texto); /* TODO botão, aba, link-botão, rótulo de campo, selo e contagem */
+  --tipo-codigo: 400 0.875rem / 1.4 var(--fonte-codigo); /* dbo., SQL e nomes técnicos */
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-forte: 700;
+
+  /* Espaço, forma e camadas */
+  --esp-1: 4px; --esp-2: 8px; --esp-3: 12px; --esp-4: 16px; --esp-5: 24px; --esp-6: 32px; --esp-7: 48px; --esp-8: 64px;
+  --raio-1: 4px; /* controles */
+  --raio-2: 8px; /* cartões, gaveta, popover */
+  --raio-pilula: 999px;
+  --sombra-flutuante: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.12); /* só camadas que flutuam */
+  --alvo: 44px;
+  --gaveta: min(760px, 56vw);
+  --z-camada: 20;
+  --z-gaveta: 30;
+
+  --raio: var(--raio-1); /* alias antigo */
+  --topo: 56px;
+  --painel: 420px;
+  --transicao: var(--dur-toque) var(--ease-move); /* alias antigo */
+}
+
+/* Tema: data-tema no <html> (claro, escuro ou auto; o script do index.html define antes da primeira pintura). */
+:root[data-tema='claro'] { color-scheme: light; }
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  /* Modo escuro: camadas (não preto puro), bordas no lugar de sombras, laranja mais claro para texto. Contrastes conferidos por script (>= 4.5:1 texto, >= 3:1 bordas e sinais). */
+  --laranja-hover: #f29150;
+  --laranja-texto: #f4a266;
+  --laranja-fundo: #3a2416;
+  --laranja-fundo-hover: #4a2d1b;
+  --laranja-borda: #b5652c;
+  --preto: #f5f5f5; /* "preto" vira o tom mais forte: texto de destaque, bordas fortes, fundo de selos invertidos */
+  --texto: #ececec;
+  --cinza-700: #b3b3b3;
+  --cinza-500: #8c8c8c;
+  --cinza-300: #3a3a3a;
+  --cinza-200: #2f2f2f;
+  --cinza-100: #282828;
+  --branco: #1e1e1e; /* superfície de cartão */
+  --erro: #ff8f87;
+  --sup-pagina: #141414;
+  --sup-cartao: #1e1e1e;
+  --sup-afundada: #101010;
+  --linha: #3a3a3a;
+  --linha-forte: #8c8c8c;
+  --sombra-flutuante: 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.6);
+  --sombra-alta: 0 0 0 1px rgb(255 255 255 / 0.12), 0 14px 32px rgb(0 0 0 / 0.65);
+  --veu: rgb(0 0 0 / 0.65);
+  --caixa-topo-fundo: #343434;
+  --caixa-topo-texto: #f5f5f5;
+  --caixa-topo-apoio: #c4c4c4;
+  --caixa-borda: #8c8c8c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']):not([data-tema='escuro']) {
+    color-scheme: dark;
+  /* Modo escuro: camadas (não preto puro), bordas no lugar de sombras, laranja mais claro para texto. Contrastes conferidos por script (>= 4.5:1 texto, >= 3:1 bordas e sinais). */
+  --laranja-hover: #f29150;
+  --laranja-texto: #f4a266;
+  --laranja-fundo: #3a2416;
+  --laranja-fundo-hover: #4a2d1b;
+  --laranja-borda: #b5652c;
+  --preto: #f5f5f5; /* "preto" vira o tom mais forte: texto de destaque, bordas fortes, fundo de selos invertidos */
+  --texto: #ececec;
+  --cinza-700: #b3b3b3;
+  --cinza-500: #8c8c8c;
+  --cinza-300: #3a3a3a;
+  --cinza-200: #2f2f2f;
+  --cinza-100: #282828;
+  --branco: #1e1e1e; /* superfície de cartão */
+  --erro: #ff8f87;
+  --sup-pagina: #141414;
+  --sup-cartao: #1e1e1e;
+  --sup-afundada: #101010;
+  --linha: #3a3a3a;
+  --linha-forte: #8c8c8c;
+  --sombra-flutuante: 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 24px rgb(0 0 0 / 0.6);
+  --sombra-alta: 0 0 0 1px rgb(255 255 255 / 0.12), 0 14px 32px rgb(0 0 0 / 0.65);
+  --veu: rgb(0 0 0 / 0.65);
+  --caixa-topo-fundo: #343434;
+  --caixa-topo-texto: #f5f5f5;
+  --caixa-topo-apoio: #c4c4c4;
+  --caixa-borda: #8c8c8c;
+  }
+}
+/* Durante a troca de tema (classe posta por poucos instantes), as cores mudam em ~200ms. */
+html.trocando-tema, html.trocando-tema *, html.trocando-tema *::before, html.trocando-tema *::after {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, fill 200ms ease, stroke 200ms ease, box-shadow 200ms ease !important;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--branco); color: var(--texto); font: var(--tipo-corpo); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--laranja-texto); transition: color var(--dur-toque) var(--ease-move); }
+code, pre, textarea.sql { font-family: var(--fonte-codigo); }
+:focus-visible { outline: 3px solid var(--laranja-texto); outline-offset: 2px; animation: foco-entra var(--dur-rapida) var(--ease-entra); }
+
+/* Caixa de marcar e opção: um estilo só para o site todo. O input nativo continua (teclado, leitor de tela, formulário);
+   só a aparência muda. Marcado = laranja ("escolhido por você") com sinal preto (contraste de 7:1 sobre o laranja). */
+input[type='checkbox'], input[type='radio'] {
+  appearance: none; -webkit-appearance: none; position: relative; display: inline-grid; place-content: center; flex: none;
+  width: 20px; height: 20px; margin: 0; border: 2px solid var(--cinza-500); background-color: var(--branco); cursor: pointer;
+  transition: background-color var(--dur-rapida) var(--ease-move), border-color var(--dur-rapida) var(--ease-move), transform var(--dur-toque) var(--ease-move);
+}
+input[type='checkbox'] { border-radius: var(--raio-1); }
+input[type='radio'] { border-radius: 50%; }
+input[type='checkbox']::after, input[type='radio']::after {
+  content: ''; opacity: 0; transition: transform var(--dur-rapida) var(--ease-entra), opacity var(--dur-toque) var(--ease-move);
+}
+input[type='checkbox']::after { width: 5px; height: 10px; margin-top: -2px; border: solid var(--sobre-laranja); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0.4); }
+input[type='radio']::after { width: 8px; height: 8px; border-radius: 50%; background: var(--sobre-laranja); transform: scale(0.3); }
+input[type='checkbox']:checked::after { opacity: 1; transform: rotate(45deg) scale(1); }
+input[type='radio']:checked::after { opacity: 1; transform: scale(1); }
+input[type='checkbox']:checked, input[type='radio']:checked { background-color: var(--laranja); border-color: var(--laranja-texto); }
+input[type='checkbox']:hover:not(:disabled):not(:checked), input[type='radio']:hover:not(:disabled):not(:checked) { border-color: var(--preto); }
+input[type='checkbox']:checked:hover:not(:disabled), input[type='radio']:checked:hover:not(:disabled) { background-color: var(--laranja-hover); }
+input[type='checkbox']:active:not(:disabled), input[type='radio']:active:not(:disabled) { transform: scale(0.9); }
+input[type='checkbox']:disabled, input[type='radio']:disabled { border-color: var(--cinza-300); background-color: var(--cinza-100); cursor: not-allowed; }
+input[type='checkbox']:disabled:checked::after { border-color: var(--cinza-500); }
+input[type='radio']:disabled:checked::after { background: var(--cinza-500); }
+@media (forced-colors: active) {
+  input[type='checkbox']:checked, input[type='radio']:checked { background-color: Highlight; border-color: Highlight; }
+  input[type='checkbox']::after { border-color: HighlightText; }
+  input[type='radio']::after { background: HighlightText; }
+}
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--cinza-500); border-radius: var(--raio); background: var(--branco); font: var(--tipo-rotulo);
+  transition: background-color var(--dur-toque) var(--ease-move), border-color var(--dur-toque) var(--ease-move), color var(--dur-toque) var(--ease-move), transform var(--dur-toque) var(--ease-move);
+}
+.botao:hover { background: var(--cinza-100); }
+.botao:active:not(:disabled) { transform: scale(0.98); }
+.botao:disabled { color: var(--cinza-700); background: var(--cinza-100); border-color: var(--cinza-300); cursor: not-allowed; }
+.botao-principal { background: var(--laranja); border-color: var(--laranja); color: var(--sobre-laranja); }
+.botao-principal:hover { background: var(--laranja-hover); }
+.botao-texto { border: 0; background: none; padding: 0 4px; color: var(--laranja-texto); text-decoration: underline; text-underline-offset: 3px; }
+.campo-texto { width: 100%; min-height: 40px; padding: 0 12px; border: 1px solid var(--cinza-500); border-radius: var(--raio); background: var(--branco); font: var(--tipo-corpo); transition: border-color var(--dur-toque) var(--ease-move), background-color var(--dur-toque) var(--ease-move); }
+.campo-texto:hover { border-color: var(--preto); }
+.campo-texto:focus-visible { border-color: var(--preto); }
+.campo-texto:disabled { border-color: var(--cinza-300); background-color: var(--cinza-100); cursor: not-allowed; }
+.selo { display: inline-block; padding: 1px 7px; border: 1px solid var(--cinza-500); border-radius: 999px; font: var(--tipo-rotulo); background: var(--branco); color: var(--texto); white-space: nowrap; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (pointer: coarse) { .botao, .campo-texto { min-height: var(--alvo); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

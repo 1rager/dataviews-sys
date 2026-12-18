@@ -1,0 +1,22 @@
+/* Tokens de movimento. Os mesmos valores vivem em movimento.ts para o Motion. Mantenha os dois em sincronia. */
+:root {
+  --dur-toque: 120ms; /* hover, pressionar, caixa de marcar */
+  --dur-rapida: 150ms; /* checkbox, chip, troca de rótulo, saída de popover */
+  --dur-media: 240ms; /* gaveta, popover, revelar resultado */
+  --dur-lenta: 380ms; /* troca de tela, zoom do mapa */
+  --ease-entra: cubic-bezier(0.2, 0, 0, 1); /* desacelera: o que chega */
+  --ease-sai: cubic-bezier(0.4, 0, 1, 1); /* acelera: o que sai (duração ~70% da entrada) */
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1); /* de A para B */
+}
+
+/* Entrada de camadas flutuantes (popover, aviso): só transform e opacity. */
+@keyframes entra-de-baixo { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Foco: o contorno nasce colado ao elemento e se afasta até a posição final. Vale para todo :focus-visible. */
+@keyframes foco-entra { from { outline-color: transparent; outline-offset: 0; } }
+/* Texto novo (a query gerada): aparece subindo um pouco. */
+@keyframes revela { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes entra-escala { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

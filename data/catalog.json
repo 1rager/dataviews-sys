@@ -1,0 +1,4254 @@
+{
+  "familias": [
+    {
+      "id": "assinantes",
+      "nome": "Assinantes"
+    },
+    {
+      "id": "envio",
+      "nome": "Envio e engajamento (email)"
+    },
+    {
+      "id": "jornadas",
+      "nome": "Jornadas"
+    },
+    {
+      "id": "automacoes",
+      "nome": "Automações"
+    },
+    {
+      "id": "enderecos",
+      "nome": "Endereços"
+    },
+    {
+      "id": "mobile",
+      "nome": "Mobile (SMS e Mobile Connect)"
+    },
+    {
+      "id": "chat",
+      "nome": "Chat (WhatsApp e LINE)"
+    },
+    {
+      "id": "push",
+      "nome": "Push"
+    },
+    {
+      "id": "rastreamento",
+      "nome": "Rastreamento (email, SMS e push)"
+    }
+  ],
+  "views": [
+    {
+      "id": "_Subscribers",
+      "apelido": "Assinantes",
+      "familia": "assinantes",
+      "status": "principal",
+      "resumo": "Cadastro de assinantes de email da conta: quem é, qual o email e qual a situação atual (ativo, retido, descadastrado ou com rejeição).",
+      "escopo": "Conta: os dados ficam na BU principal. Em uma BU filha, o guia do Mateusz Dąbrowski orienta usar o prefixo Ent. (Ent._Subscribers)",
+      "retencao": "Sem limite de 6 meses (mostra a situação atual)",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_subscribers.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_subscribers"
+      ],
+      "campos": [
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante. É a chave para ligar com envios, aberturas, cliques e rejeições."
+        },
+        {
+          "nome": "DateUndeliverable",
+          "tipo": "Date",
+          "descricao": "Data em que um email para essa pessoa voltou como não entregável."
+        },
+        {
+          "nome": "DateJoined",
+          "tipo": "Date",
+          "descricao": "Data em que a pessoa entrou na lista."
+        },
+        {
+          "nome": "DateUnsubscribed",
+          "tipo": "Date",
+          "descricao": "Data em que a pessoa se descadastrou da lista."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text(254)",
+          "descricao": "Domínio do email da pessoa (a parte depois do @)."
+        },
+        {
+          "nome": "EmailAddress",
+          "tipo": "EmailAddress",
+          "descricao": "Endereço de email."
+        },
+        {
+          "nome": "BounceCount",
+          "tipo": "Number",
+          "descricao": "Total de rejeições (emails que voltaram) acumuladas."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante usada pela empresa. Se não for definida, assume o próprio email."
+        },
+        {
+          "nome": "SubscriberType",
+          "tipo": "Text(100)",
+          "descricao": "Tipo de assinante, conforme a origem do cadastro.",
+          "observacao": "Na prática, o guia do Mateusz Dąbrowski relata quase sempre o valor ExactTarget."
+        },
+        {
+          "nome": "Status",
+          "tipo": "Text(12)",
+          "descricao": "Situação atual: active (ativo), held (retido), unsubscribed (descadastrado) ou bounced (com rejeição)."
+        },
+        {
+          "nome": "Locale",
+          "tipo": "Locale",
+          "descricao": "Código de idioma e região do assinante.",
+          "observacao": "A confirmar: aparece no guia do Mateusz Dąbrowski, mas não na documentação oficial da Salesforce."
+        }
+      ]
+    },
+    {
+      "id": "_EnterpriseAttribute",
+      "apelido": "Atributos de perfil",
+      "familia": "assinantes",
+      "status": "parcial",
+      "resumo": "Atributos de perfil dos assinantes criados no Email Studio. Cada conta tem os seus, por isso só a chave é listada aqui.",
+      "escopo": "Conta: só na BU principal. A documentação oficial diz que não funciona em BU filha; o guia do Mateusz Dąbrowski orienta usar o prefixo Ent. a partir dela",
+      "retencao": "Sem limite de 6 meses (mostra a situação atual)",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_enterpriseattribute.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_enterpriseattribute"
+      ],
+      "campos": [
+        {
+          "nome": "_SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante.",
+          "observacao": "É a única tabela de assinantes em que este campo começa com sublinhado. As outras colunas são os atributos de perfil da conta. A confirmar: quais existem na conta da Evolua."
+        }
+      ]
+    },
+    {
+      "id": "_ListSubscribers",
+      "apelido": "Pessoas por lista",
+      "familia": "assinantes",
+      "status": "principal",
+      "resumo": "Situação de cada pessoa em cada lista. Também serve para descobrir o nome da lista a partir do ListID.",
+      "escopo": "BU: só as listas da BU em que a consulta roda. A exceção é a lista All Subscribers, compartilhada entre as BUs",
+      "retencao": "Sem limite de 6 meses (mostra a situação atual)",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_listsubscribers.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_listsubscribers"
+      ],
+      "campos": [
+        {
+          "nome": "AddedBy",
+          "tipo": "Number",
+          "descricao": "Número do usuário responsável pelo processo que incluiu a pessoa na lista.",
+          "observacao": "O guia do Mateusz Dąbrowski relata que também pode vir 0 ou -1000."
+        },
+        {
+          "nome": "AddMethod",
+          "tipo": "Text(17)",
+          "descricao": "Como a pessoa foi incluída na lista (API, importação, formulário web e outros)."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data em que a pessoa entrou nessa lista."
+        },
+        {
+          "nome": "DateUnsubscribed",
+          "tipo": "Date",
+          "descricao": "Data em que a pessoa saiu dessa lista."
+        },
+        {
+          "nome": "EmailAddress",
+          "tipo": "Text(254)",
+          "descricao": "Endereço de email."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista."
+        },
+        {
+          "nome": "ListName",
+          "tipo": "Text(50)",
+          "descricao": "Nome da lista."
+        },
+        {
+          "nome": "ListType",
+          "tipo": "Text(16)",
+          "descricao": "Tipo: lista, grupo, lista de publicação, lista de supressão ou lista de encaminhamento (FTAF)."
+        },
+        {
+          "nome": "Status",
+          "tipo": "Text(12)",
+          "descricao": "Situação da pessoa nessa lista: active, held, unsubscribed ou bounced."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante usada pela empresa."
+        },
+        {
+          "nome": "SubscriberType",
+          "tipo": "Text(100)",
+          "descricao": "Tipo de assinante."
+        }
+      ]
+    },
+    {
+      "id": "_BusinessUnitUnsubscribes",
+      "apelido": "Descadastrados por BU",
+      "familia": "assinantes",
+      "status": "principal",
+      "resumo": "Quem está descadastrado hoje em cada BU. Se a pessoa volta a se inscrever, some desta tabela.",
+      "escopo": "Conta. A confirmar: a documentação oficial diz que só roda na BU principal; o guia do Mateusz Dąbrowski diz que também roda em BU filha configurada para descadastro só naquela BU",
+      "retencao": "Sem limite de 6 meses (mostra só os descadastrados atuais)",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_businessunitunsubscribes.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_businessunitunsubscribes"
+      ],
+      "campos": [
+        {
+          "nome": "BusinessUnitID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da BU em que a pessoa está descadastrada."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante usada pela empresa. Se não for definida, assume o próprio email."
+        },
+        {
+          "nome": "UnsubDateUTC",
+          "tipo": "Date",
+          "descricao": "Data e hora do descadastro na BU.",
+          "observacao": "A confirmar: o nome do campo e o guia do Mateusz Dąbrowski indicam horário UTC; a página oficial diz que as datas da tabela estão em horário central dos EUA."
+        },
+        {
+          "nome": "UnsubReason",
+          "tipo": "Text(100)",
+          "descricao": "Motivo do descadastro."
+        }
+      ]
+    },
+    {
+      "id": "_Job",
+      "apelido": "Envios de email",
+      "familia": "envio",
+      "status": "principal",
+      "resumo": "Ficha de cada envio de email: nome, assunto, remetente, horários e configurações. Não diz quem recebeu.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "6 meses pela regra geral. A confirmar: a página oficial da _Job não informa prazo próprio",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_job.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_job"
+      ],
+      "campos": [
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio. É a chave para ligar com envios, aberturas, cliques e rejeições."
+        },
+        {
+          "nome": "EmailID",
+          "tipo": "Number",
+          "descricao": "Número do email usado no envio."
+        },
+        {
+          "nome": "AccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da conta que fez o envio."
+        },
+        {
+          "nome": "AccountUserID",
+          "tipo": "Number",
+          "descricao": "Número do usuário que fez o envio.",
+          "observacao": "Não há tela simples no Marketing Cloud que mostre o nome de cada número."
+        },
+        {
+          "nome": "FromName",
+          "tipo": "Text(130)",
+          "descricao": "Nome do remetente.",
+          "observacao": "Com perfil de remetente dinâmico, traz o código de personalização, e não o nome que a pessoa viu."
+        },
+        {
+          "nome": "FromEmail",
+          "tipo": "EmailAddress",
+          "descricao": "Email do remetente.",
+          "observacao": "Com perfil de remetente dinâmico, traz o endereço reserva configurado no perfil."
+        },
+        {
+          "nome": "SchedTime",
+          "tipo": "Date",
+          "descricao": "Data e hora para a qual o envio foi agendado."
+        },
+        {
+          "nome": "PickupTime",
+          "tipo": "Date",
+          "descricao": "Data e hora em que o Marketing Cloud começou a processar o envio."
+        },
+        {
+          "nome": "DeliveredTime",
+          "tipo": "Date",
+          "descricao": "Data e hora da entrega do envio.",
+          "observacao": "Vem vazio em envios disparados (triggered sends), incluindo os de jornada."
+        },
+        {
+          "nome": "EventID",
+          "tipo": "Text(50)",
+          "descricao": "Código do evento do envio."
+        },
+        {
+          "nome": "IsMultipart",
+          "tipo": "Boolean",
+          "descricao": "Se o email foi enviado em formato MIME multipart (HTML e texto juntos)."
+        },
+        {
+          "nome": "JobType",
+          "tipo": "Text(50)",
+          "descricao": "Tipo do envio."
+        },
+        {
+          "nome": "JobStatus",
+          "tipo": "Text(50)",
+          "descricao": "Situação do envio."
+        },
+        {
+          "nome": "ModifiedBy",
+          "tipo": "Number",
+          "descricao": "Número do usuário que alterou o envio, se houve alteração."
+        },
+        {
+          "nome": "ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração do envio."
+        },
+        {
+          "nome": "EmailName",
+          "tipo": "Text(100)",
+          "descricao": "Nome interno do email no Marketing Cloud."
+        },
+        {
+          "nome": "EmailSubject",
+          "tipo": "Text(200)",
+          "descricao": "Assunto do email."
+        },
+        {
+          "nome": "IsWrapped",
+          "tipo": "Boolean",
+          "descricao": "Se os links foram preparados para rastreamento de cliques."
+        },
+        {
+          "nome": "TestEmailAddr",
+          "tipo": "EmailAddress",
+          "descricao": "Endereço usado em envio de teste."
+        },
+        {
+          "nome": "Category",
+          "tipo": "Text(100)",
+          "descricao": "Categoria do envio, por exemplo testes ou envios disparados."
+        },
+        {
+          "nome": "BccEmail",
+          "tipo": "EmailAddress",
+          "descricao": "Endereço em cópia oculta."
+        },
+        {
+          "nome": "OriginalSchedTime",
+          "tipo": "Date",
+          "descricao": "Data e hora do primeiro agendamento."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data em que o envio foi criado."
+        },
+        {
+          "nome": "CharacterSet",
+          "tipo": "Text(30)",
+          "descricao": "Conjunto de caracteres do email. Ajuda a investigar acentos quebrados."
+        },
+        {
+          "nome": "IPAddress",
+          "tipo": "Text(50)",
+          "descricao": "Endereço IP.",
+          "observacao": "Sempre vazio, segundo a documentação oficial."
+        },
+        {
+          "nome": "SalesForceTotalSubscriberCount",
+          "tipo": "Number",
+          "descricao": "Total de assinantes vindos do Salesforce incluídos no envio."
+        },
+        {
+          "nome": "SalesForceErrorSubscriberCount",
+          "tipo": "Number",
+          "descricao": "Total de assinantes vindos do Salesforce que tiveram erro."
+        },
+        {
+          "nome": "SendType",
+          "tipo": "Text(128)",
+          "descricao": "Tipo de disparo usado."
+        },
+        {
+          "nome": "DynamicEmailSubject",
+          "tipo": "Text",
+          "descricao": "Assunto dinâmico, quando o envio usa um."
+        },
+        {
+          "nome": "SuppressTracking",
+          "tipo": "Boolean",
+          "descricao": "Se o rastreamento foi desligado nesse envio."
+        },
+        {
+          "nome": "SendClassificationType",
+          "tipo": "Text(32)",
+          "descricao": "Tipo da classificação de envio, por exemplo comercial ou transacional."
+        },
+        {
+          "nome": "SendClassification",
+          "tipo": "Text(36)",
+          "descricao": "Classificação de envio usada."
+        },
+        {
+          "nome": "ResolveLinksWithCurrentData",
+          "tipo": "Boolean",
+          "descricao": "Se os links usaram os dados atuais da pessoa no momento do clique."
+        },
+        {
+          "nome": "EmailSendDefinition",
+          "tipo": "Text(36)",
+          "descricao": "Definição de envio usada."
+        },
+        {
+          "nome": "DeduplicateByEmail",
+          "tipo": "Boolean",
+          "descricao": "Se emails repetidos foram removidos antes do envio."
+        },
+        {
+          "nome": "TriggererSendDefinitionObjectID",
+          "tipo": "Text(36)",
+          "descricao": "Código da definição do envio disparado. É por ele que se chega à atividade da jornada.",
+          "observacao": "O nome é escrito assim mesmo (\"Triggerer\"), nas duas fontes."
+        },
+        {
+          "nome": "TriggeredSendCustomerKey",
+          "tipo": "Text(36)",
+          "descricao": "Chave externa do envio disparado."
+        }
+      ]
+    },
+    {
+      "id": "_Sent",
+      "apelido": "Quem recebeu",
+      "familia": "envio",
+      "status": "principal",
+      "resumo": "Quem recebeu cada envio e quando: uma linha por pessoa por envio.",
+      "escopo": "Conta e BU: a BU principal vê os envios de todas as BUs; a BU filha vê só os próprios",
+      "retencao": "6 meses",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_sent.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_sent"
+      ],
+      "campos": [
+        {
+          "nome": "AccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da conta principal da empresa no Marketing Cloud."
+        },
+        {
+          "nome": "BatchID",
+          "tipo": "Number",
+          "descricao": "Número do lote dentro do envio."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text(128)",
+          "descricao": "Domínio do email para o qual foi enviado."
+        },
+        {
+          "nome": "EventDate",
+          "tipo": "Date",
+          "descricao": "Data e hora do envio."
+        },
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio (job) de email. É a chave que leva aos detalhes do envio em _Job."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista usada no envio."
+        },
+        {
+          "nome": "OYBAccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da unidade de negócio (BU) filha dona do registro.",
+          "observacao": "Vem vazio quando a consulta é feita na BU principal, segundo o guia do Mateusz Dąbrowski."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante: o identificador usado pela empresa para reconhecer a pessoa."
+        },
+        {
+          "nome": "TriggeredSendCustomerKey",
+          "tipo": "Text(36)",
+          "descricao": "Chave externa do envio disparado."
+        },
+        {
+          "nome": "TriggererSendDefinitionObjectID",
+          "tipo": "Text(36)",
+          "descricao": "Código da definição do envio disparado. É por ele que se chega à atividade da jornada.",
+          "observacao": "O nome é escrito assim mesmo (\"Triggerer\"), nas duas fontes."
+        }
+      ]
+    },
+    {
+      "id": "_Open",
+      "apelido": "Aberturas",
+      "familia": "envio",
+      "status": "principal",
+      "resumo": "Aberturas de email: quem abriu e quando. É uma estimativa, porque depende do carregamento de uma imagem invisível.",
+      "escopo": "Conta e BU: a BU principal vê os envios de todas as BUs; a BU filha vê só os próprios",
+      "retencao": "6 meses",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_open.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_open"
+      ],
+      "campos": [
+        {
+          "nome": "AccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da conta principal da empresa no Marketing Cloud."
+        },
+        {
+          "nome": "OYBAccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da unidade de negócio (BU) filha dona do registro.",
+          "observacao": "Vem vazio quando a consulta é feita na BU principal, segundo o guia do Mateusz Dąbrowski."
+        },
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio (job) de email. É a chave que leva aos detalhes do envio em _Job."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista usada no envio."
+        },
+        {
+          "nome": "BatchID",
+          "tipo": "Number",
+          "descricao": "Número do lote dentro do envio."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante: o identificador usado pela empresa para reconhecer a pessoa."
+        },
+        {
+          "nome": "EventDate",
+          "tipo": "Date",
+          "descricao": "Data e hora da abertura."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text(128)",
+          "descricao": "Domínio em que a abertura aconteceu."
+        },
+        {
+          "nome": "IsUnique",
+          "tipo": "Boolean",
+          "descricao": "Se foi a primeira vez que o evento aconteceu para essa pessoa nesse envio (1) ou uma repetição (0)."
+        },
+        {
+          "nome": "TriggererSendDefinitionObjectID",
+          "tipo": "Text(36)",
+          "descricao": "Código da definição do envio disparado. É por ele que se chega à atividade da jornada.",
+          "observacao": "O nome é escrito assim mesmo (\"Triggerer\"), nas duas fontes."
+        },
+        {
+          "nome": "TriggeredSendCustomerKey",
+          "tipo": "Text(36)",
+          "descricao": "Chave externa do envio disparado."
+        }
+      ]
+    },
+    {
+      "id": "_Click",
+      "apelido": "Cliques",
+      "familia": "envio",
+      "status": "principal",
+      "resumo": "Cliques nos links dos emails: quem clicou, em qual link e quando.",
+      "escopo": "Conta e BU: a BU principal vê os envios de todas as BUs; a BU filha vê só os próprios",
+      "retencao": "6 meses",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_click.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_click"
+      ],
+      "campos": [
+        {
+          "nome": "AccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da conta principal da empresa no Marketing Cloud."
+        },
+        {
+          "nome": "OYBAccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da unidade de negócio (BU) filha dona do registro.",
+          "observacao": "Vem vazio quando a consulta é feita na BU principal, segundo o guia do Mateusz Dąbrowski."
+        },
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio (job) de email. É a chave que leva aos detalhes do envio em _Job."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista usada no envio."
+        },
+        {
+          "nome": "BatchID",
+          "tipo": "Number",
+          "descricao": "Número do lote dentro do envio."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante: o identificador usado pela empresa para reconhecer a pessoa."
+        },
+        {
+          "nome": "EventDate",
+          "tipo": "Date",
+          "descricao": "Data e hora do clique."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text(128)",
+          "descricao": "Domínio em que o clique aconteceu."
+        },
+        {
+          "nome": "URL",
+          "tipo": "Text(900)",
+          "descricao": "Endereço do link como foi escrito no email, com os códigos de personalização sem preencher.",
+          "observacao": "Melhor que LinkContent para agrupar cliques."
+        },
+        {
+          "nome": "LinkName",
+          "tipo": "Text(1024)",
+          "descricao": "Nome dado ao link no email."
+        },
+        {
+          "nome": "LinkContent",
+          "tipo": "Text(max)",
+          "descricao": "Endereço final do link, já com os dados da pessoa preenchidos.",
+          "observacao": "Pode ser muito longo: use LEFT(LinkContent, 4000) ao gravar em uma Data Extension."
+        },
+        {
+          "nome": "IsUnique",
+          "tipo": "Boolean",
+          "descricao": "Se foi a primeira vez que o evento aconteceu para essa pessoa nesse envio (1) ou uma repetição (0)."
+        },
+        {
+          "nome": "TriggererSendDefinitionObjectID",
+          "tipo": "Text(36)",
+          "descricao": "Código da definição do envio disparado. É por ele que se chega à atividade da jornada.",
+          "observacao": "O nome é escrito assim mesmo (\"Triggerer\"), nas duas fontes."
+        },
+        {
+          "nome": "TriggeredSendCustomerKey",
+          "tipo": "Text(36)",
+          "descricao": "Chave externa do envio disparado."
+        }
+      ]
+    },
+    {
+      "id": "_Bounce",
+      "apelido": "Rejeições",
+      "familia": "envio",
+      "status": "principal",
+      "resumo": "Emails que voltaram, com a categoria e o motivo da rejeição.",
+      "escopo": "Conta e BU: a BU principal vê os envios de todas as BUs; a BU filha vê só os próprios",
+      "retencao": "6 meses",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_bounce.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_bounce"
+      ],
+      "campos": [
+        {
+          "nome": "AccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da conta principal da empresa no Marketing Cloud."
+        },
+        {
+          "nome": "OYBAccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da unidade de negócio (BU) filha dona do registro.",
+          "observacao": "Vem vazio quando a consulta é feita na BU principal, segundo o guia do Mateusz Dąbrowski."
+        },
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio (job) de email. É a chave que leva aos detalhes do envio em _Job."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista usada no envio."
+        },
+        {
+          "nome": "BatchID",
+          "tipo": "Number",
+          "descricao": "Número do lote dentro do envio."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante: o identificador usado pela empresa para reconhecer a pessoa."
+        },
+        {
+          "nome": "EventDate",
+          "tipo": "Date",
+          "descricao": "Data e hora da rejeição."
+        },
+        {
+          "nome": "IsUnique",
+          "tipo": "Boolean",
+          "descricao": "Se foi a primeira vez que o evento aconteceu para essa pessoa nesse envio (1) ou uma repetição (0)."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text(128)",
+          "descricao": "Domínio em que a rejeição aconteceu."
+        },
+        {
+          "nome": "BounceCategoryID",
+          "tipo": "Number",
+          "descricao": "Número da categoria da rejeição."
+        },
+        {
+          "nome": "BounceCategory",
+          "tipo": "Text(50)",
+          "descricao": "Categoria da rejeição: definitiva (hard), temporária (soft), bloqueio (block), técnica ou desconhecida."
+        },
+        {
+          "nome": "BounceSubcategoryID",
+          "tipo": "Number",
+          "descricao": "Número da subcategoria."
+        },
+        {
+          "nome": "BounceSubcategory",
+          "tipo": "Text(50)",
+          "descricao": "Subcategoria, por exemplo caixa cheia ou usuário inexistente."
+        },
+        {
+          "nome": "BounceTypeID",
+          "tipo": "Number",
+          "descricao": "Número do tipo: imediata (0) ou tardia (1)."
+        },
+        {
+          "nome": "BounceType",
+          "tipo": "Text(50)",
+          "descricao": "Tipo da rejeição: imediata ou tardia."
+        },
+        {
+          "nome": "SMTPBounceReason",
+          "tipo": "Text(max)",
+          "descricao": "Motivo informado pelo servidor de email do destinatário.",
+          "observacao": "Pode ser muito longo: use LEFT(SMTPBounceReason, 4000) ao gravar em uma Data Extension."
+        },
+        {
+          "nome": "SMTPMessage",
+          "tipo": "Text(max)",
+          "descricao": "Mensagem do servidor de email do destinatário.",
+          "observacao": "Pode ser muito longa: use LEFT(SMTPMessage, 4000) ao gravar em uma Data Extension."
+        },
+        {
+          "nome": "SMTPCode",
+          "tipo": "Number",
+          "descricao": "Código de erro do servidor de email do destinatário."
+        },
+        {
+          "nome": "TriggererSendDefinitionObjectID",
+          "tipo": "Text(36)",
+          "descricao": "Código da definição do envio disparado. É por ele que se chega à atividade da jornada.",
+          "observacao": "O nome é escrito assim mesmo (\"Triggerer\"), nas duas fontes."
+        },
+        {
+          "nome": "TriggeredSendCustomerKey",
+          "tipo": "Text(36)",
+          "descricao": "Chave externa do envio disparado."
+        },
+        {
+          "nome": "IsFalseBounce",
+          "tipo": "Boolean",
+          "descricao": "Se a rejeição era falsa, ou seja, o email acabou entregue.",
+          "observacao": "O guia do Mateusz Dąbrowski relata contas em que o campo falta e a consulta dá erro. Nesse caso, é preciso abrir chamado na Salesforce."
+        }
+      ]
+    },
+    {
+      "id": "_Complaint",
+      "apelido": "Marcações de spam",
+      "familia": "envio",
+      "status": "principal",
+      "resumo": "Pessoas que marcaram o email como spam, quando o provedor avisa a Salesforce.",
+      "escopo": "Conta e BU: a BU principal vê os envios de todas as BUs; a BU filha vê só os próprios",
+      "retencao": "6 meses",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_complaint.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_complaint"
+      ],
+      "campos": [
+        {
+          "nome": "AccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da conta principal da empresa no Marketing Cloud."
+        },
+        {
+          "nome": "OYBAccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da unidade de negócio (BU) filha dona do registro.",
+          "observacao": "Vem vazio quando a consulta é feita na BU principal, segundo o guia do Mateusz Dąbrowski."
+        },
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio (job) de email. É a chave que leva aos detalhes do envio em _Job."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista usada no envio."
+        },
+        {
+          "nome": "BatchID",
+          "tipo": "Number",
+          "descricao": "Número do lote dentro do envio."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante: o identificador usado pela empresa para reconhecer a pessoa."
+        },
+        {
+          "nome": "EventDate",
+          "tipo": "Date",
+          "descricao": "Data e hora da reclamação."
+        },
+        {
+          "nome": "IsUnique",
+          "tipo": "Boolean",
+          "descricao": "Se foi a primeira vez que o evento aconteceu para essa pessoa nesse envio (1) ou uma repetição (0)."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text(128)",
+          "descricao": "Domínio em que a reclamação aconteceu."
+        }
+      ]
+    },
+    {
+      "id": "_Unsubscribe",
+      "apelido": "Pedidos de descadastro",
+      "familia": "envio",
+      "status": "principal",
+      "resumo": "Pedidos de descadastro feitos a partir de um envio. Registra o evento, não a situação atual da pessoa.",
+      "escopo": "Conta e BU: a BU principal vê os envios de todas as BUs; a BU filha vê só os próprios",
+      "retencao": "6 meses",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_unsubscribe.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_unsubscribe"
+      ],
+      "campos": [
+        {
+          "nome": "AccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da conta principal da empresa no Marketing Cloud."
+        },
+        {
+          "nome": "OYBAccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da unidade de negócio (BU) filha dona do registro.",
+          "observacao": "Vem vazio quando a consulta é feita na BU principal, segundo o guia do Mateusz Dąbrowski."
+        },
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio (job) de email. É a chave que leva aos detalhes do envio em _Job."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista afetada pelo descadastro.",
+          "observacao": "Em \"descadastrar de tudo\", o guia do Mateusz Dąbrowski relata que vem uma lista qualquer. Para o quadro completo, veja _ListSubscribers."
+        },
+        {
+          "nome": "BatchID",
+          "tipo": "Number",
+          "descricao": "Número do lote dentro do envio."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante: o identificador usado pela empresa para reconhecer a pessoa."
+        },
+        {
+          "nome": "EventDate",
+          "tipo": "Date",
+          "descricao": "Data e hora do descadastro."
+        },
+        {
+          "nome": "IsUnique",
+          "tipo": "Boolean",
+          "descricao": "Se foi a primeira vez que o evento aconteceu para essa pessoa nesse envio (1) ou uma repetição (0)."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text(128)",
+          "descricao": "Domínio em que o descadastro aconteceu."
+        }
+      ]
+    },
+    {
+      "id": "_FTAF",
+      "apelido": "Encaminhados a amigos",
+      "familia": "envio",
+      "status": "principal",
+      "resumo": "Emails encaminhados pelo recurso \"Encaminhar para um amigo\" (Forward to a Friend).",
+      "escopo": "Conta e BU: a BU principal vê os envios de todas as BUs; a BU filha vê só os próprios",
+      "retencao": "6 meses",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_ftaf.htm&type=5"
+      ],
+      "campos": [
+        {
+          "nome": "AccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da conta principal da empresa no Marketing Cloud."
+        },
+        {
+          "nome": "OYBAccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da unidade de negócio (BU) filha dona do registro."
+        },
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio (job) de email. É a chave que leva aos detalhes do envio em _Job."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista usada no envio."
+        },
+        {
+          "nome": "BatchID",
+          "tipo": "Number",
+          "descricao": "Número do lote dentro do envio."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante: o identificador usado pela empresa para reconhecer a pessoa."
+        },
+        {
+          "nome": "TransactionTime",
+          "tipo": "Date",
+          "descricao": "Data e hora do encaminhamento."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text(128)",
+          "descricao": "Domínio em que o encaminhamento aconteceu."
+        },
+        {
+          "nome": "IsUnique",
+          "tipo": "Boolean",
+          "descricao": "Se foi a primeira vez que o evento aconteceu para essa pessoa nesse envio (1) ou uma repetição (0)."
+        },
+        {
+          "nome": "TriggererSendDefinitionObjectID",
+          "tipo": "Text(36)",
+          "descricao": "Código da definição do envio disparado. É por ele que se chega à atividade da jornada.",
+          "observacao": "O nome é escrito assim mesmo (\"Triggerer\") na documentação oficial."
+        },
+        {
+          "nome": "TriggeredSendCustomerKey",
+          "tipo": "Text(36)",
+          "descricao": "Chave externa do envio disparado."
+        }
+      ]
+    },
+    {
+      "id": "_ReconcilableDispositionView",
+      "apelido": "Situação final do envio",
+      "familia": "envio",
+      "status": "parcial",
+      "resumo": "Situação final de mensagens transacionais (email e SMS) enviadas com conciliação: enviada ou não enviada, e por quê. Só tem dados se o recurso estiver em uso.",
+      "escopo": "A confirmar: as fontes não dizem se a tabela é por BU ou por conta",
+      "retencao": "7 dias",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_reconcilable_disposition.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_reconcilabledispositionview"
+      ],
+      "campos": [
+        {
+          "nome": "JobId",
+          "tipo": "Text(100)",
+          "descricao": "Código do envio.",
+          "observacao": "As fontes divergem no tipo: texto na documentação oficial, número no guia do Mateusz Dąbrowski."
+        },
+        {
+          "nome": "Channel",
+          "tipo": "Number",
+          "descricao": "Canal da mensagem: 0 email, 1 SMS, 3 Omni, 4 push.",
+          "observacao": "O guia do Mateusz Dąbrowski lista só 0 e 1."
+        },
+        {
+          "nome": "Disposition",
+          "tipo": "Number",
+          "descricao": "Situação final: 1 enviada, 2 não enviada.",
+          "observacao": "O guia do Mateusz Dąbrowski lista também 0 (na fila)."
+        },
+        {
+          "nome": "MessageKey",
+          "tipo": "Text(100)",
+          "descricao": "Chave da mensagem, usada para conferir com o sistema de origem."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(100)",
+          "descricao": "Chave do assinante usada pela empresa."
+        },
+        {
+          "nome": "SubscriberId",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante. Pode vir vazio se o cadastro for inválido."
+        },
+        {
+          "nome": "ErrorCodeId",
+          "tipo": "Number",
+          "descricao": "Código do erro, quando a mensagem não foi enviada."
+        },
+        {
+          "nome": "ExpirationTime",
+          "tipo": "Date",
+          "descricao": "Data e hora em que o sistema considera a mensagem expirada.",
+          "observacao": "Aparece na documentação oficial, mas não no guia do Mateusz Dąbrowski."
+        },
+        {
+          "nome": "ErrorName",
+          "tipo": "Text(256)",
+          "descricao": "Nome do erro, quando a mensagem não foi enviada."
+        },
+        {
+          "nome": "StartTime",
+          "tipo": "Date",
+          "descricao": "Data e hora em que o processamento da mensagem começou."
+        },
+        {
+          "nome": "ErrorDescription",
+          "tipo": "Text",
+          "descricao": "Descrição do erro, quando a mensagem não foi enviada.",
+          "observacao": "A confirmar: aparece no guia do Mateusz Dąbrowski, mas não na documentação oficial."
+        }
+      ]
+    },
+    {
+      "id": "_Journey",
+      "apelido": "Jornadas",
+      "familia": "jornadas",
+      "status": "principal",
+      "resumo": "Lista de jornadas e suas versões, com nome, situação e datas.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "A confirmar: a página oficial não informa prazo. O guia do Mateusz Dąbrowski diz que só aparecem jornadas que ainda existem na BU",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_journey.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journey"
+      ],
+      "campos": [
+        {
+          "nome": "VersionID",
+          "tipo": "Text(36)",
+          "descricao": "Código da versão da jornada. É a chave para ligar com as atividades."
+        },
+        {
+          "nome": "JourneyID",
+          "tipo": "Text(36)",
+          "descricao": "Código da jornada. Uma jornada pode ter várias versões.",
+          "observacao": "Não use para ligar com _JourneyActivity: traria só as atividades da primeira versão."
+        },
+        {
+          "nome": "JourneyName",
+          "tipo": "Text(200)",
+          "descricao": "Nome da jornada."
+        },
+        {
+          "nome": "VersionNumber",
+          "tipo": "Number",
+          "descricao": "Número da versão."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação da versão."
+        },
+        {
+          "nome": "LastPublishedDate",
+          "tipo": "Date",
+          "descricao": "Data da última publicação da versão."
+        },
+        {
+          "nome": "ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última edição da versão."
+        },
+        {
+          "nome": "JourneyStatus",
+          "tipo": "Text(100)",
+          "descricao": "Situação: Draft (rascunho), Running (em execução), Finishing (encerrando) ou Stopped (parada).",
+          "observacao": "O guia do Mateusz Dąbrowski lista também Deleted (excluída)."
+        }
+      ]
+    },
+    {
+      "id": "_JourneyActivity",
+      "apelido": "Atividades da jornada",
+      "familia": "jornadas",
+      "status": "principal",
+      "resumo": "Atividades (emails, esperas, decisões) de cada versão de jornada. É a ponte entre os envios e as jornadas.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "A confirmar: a página oficial não informa prazo. O guia do Mateusz Dąbrowski diz que inclui atividades de jornadas excluídas",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_journey_activity.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journeyactivity"
+      ],
+      "campos": [
+        {
+          "nome": "VersionID",
+          "tipo": "Text(36)",
+          "descricao": "Código da versão da jornada a que a atividade pertence."
+        },
+        {
+          "nome": "ActivityID",
+          "tipo": "Text(36)",
+          "descricao": "Código da atividade."
+        },
+        {
+          "nome": "ActivityName",
+          "tipo": "Text(200)",
+          "descricao": "Nome da atividade."
+        },
+        {
+          "nome": "ActivityExternalKey",
+          "tipo": "Text(200)",
+          "descricao": "Chave externa da atividade."
+        },
+        {
+          "nome": "JourneyActivityObjectID",
+          "tipo": "Text(36)",
+          "descricao": "Código que liga a atividade de email ao envio (campo TriggererSendDefinitionObjectID).",
+          "observacao": "Só serve para email. Em atividades de push, o guia do Mateusz Dąbrowski relata que vem zerado."
+        },
+        {
+          "nome": "ActivityType",
+          "tipo": "Text(512)",
+          "descricao": "Tipo da atividade, por exemplo EMAILV2, WAIT ou PUSHNOTIFICATIONACTIVITY."
+        }
+      ]
+    },
+    {
+      "id": "_AutomationInstance",
+      "apelido": "Execuções de automações",
+      "familia": "automacoes",
+      "status": "principal",
+      "resumo": "Histórico de execuções das automações: quando rodou, quanto durou e se deu erro.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "6 meses",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_automation_instance.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_automationinstance"
+      ],
+      "campos": [
+        {
+          "nome": "MemberID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da BU."
+        },
+        {
+          "nome": "AutomationName",
+          "tipo": "Text(400)",
+          "descricao": "Nome da automação."
+        },
+        {
+          "nome": "AutomationDescription",
+          "tipo": "Text(400)",
+          "descricao": "Descrição da automação."
+        },
+        {
+          "nome": "AutomationCustomerKey",
+          "tipo": "Text(400)",
+          "descricao": "Chave externa, única, da automação."
+        },
+        {
+          "nome": "AutomationType",
+          "tipo": "Text(9)",
+          "descricao": "Como a automação começa: Schedule (agenda), File Drop (chegada de arquivo) ou Trigger (gatilho)."
+        },
+        {
+          "nome": "AutomationNotificationRecipient_Complete",
+          "tipo": "Text(500)",
+          "descricao": "Email avisado quando a automação termina.",
+          "observacao": "A tabela gera uma linha por email avisado. Conte AutomationInstanceID distintos para não duplicar execuções."
+        },
+        {
+          "nome": "AutomationNotificationRecipient_Error",
+          "tipo": "Text(500)",
+          "descricao": "Email avisado quando há erro.",
+          "observacao": "Também pode duplicar linhas (uma por email avisado)."
+        },
+        {
+          "nome": "AutomationNotificationRecipient_Skip",
+          "tipo": "Text(500)",
+          "descricao": "Email avisado quando a execução é pulada.",
+          "observacao": "Também pode duplicar linhas (uma por email avisado)."
+        },
+        {
+          "nome": "AutomationStepCount",
+          "tipo": "Number",
+          "descricao": "Quantidade de etapas da automação."
+        },
+        {
+          "nome": "AutomationInstanceID",
+          "tipo": "Text(36)",
+          "descricao": "Código único da execução. É a chave para ligar com as atividades."
+        },
+        {
+          "nome": "AutomationInstanceIsRunOnce",
+          "tipo": "Boolean",
+          "descricao": "Se a execução foi manual, pelo \"Run Once\" (1) ou não (0)."
+        },
+        {
+          "nome": "FilenameFromTrigger",
+          "tipo": "Text(4000)",
+          "descricao": "Nome do arquivo que disparou a automação, quando ela começa por arquivo ou gatilho."
+        },
+        {
+          "nome": "AutomationInstanceScheduledTime_UTC",
+          "tipo": "Date",
+          "descricao": "Horário agendado da execução, em UTC."
+        },
+        {
+          "nome": "AutomationInstanceStartTime_UTC",
+          "tipo": "Date",
+          "descricao": "Início da execução, em UTC. Vazio se a execução foi pulada."
+        },
+        {
+          "nome": "AutomationInstanceEndTime_UTC",
+          "tipo": "Date",
+          "descricao": "Fim da execução, em UTC. Vazio se foi pulada ou ainda está rodando."
+        },
+        {
+          "nome": "AutomationInstanceStatus",
+          "tipo": "Text(400)",
+          "descricao": "Situação da execução: QueuedFile, Initialized, Executing, Stopped, Complete ou Error.",
+          "observacao": "Um exemplo da própria documentação oficial usa também Skipped, que não está na lista de valores."
+        },
+        {
+          "nome": "AutomationInstanceActivityErrorDetails",
+          "tipo": "Text(4000)",
+          "descricao": "Primeira mensagem de erro da execução. Para ver todas, use _AutomationActivityInstance."
+        }
+      ]
+    },
+    {
+      "id": "_AutomationActivityInstance",
+      "apelido": "Etapas das automações",
+      "familia": "automacoes",
+      "status": "principal",
+      "resumo": "Histórico de cada atividade dentro das automações (consulta, importação, envio e outras), com duração e erro.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "6 meses",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_automation_activity_instance.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_automationactivityinstance"
+      ],
+      "campos": [
+        {
+          "nome": "MemberID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da BU."
+        },
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio de email, quando a atividade é um envio."
+        },
+        {
+          "nome": "AutomationName",
+          "tipo": "Text(400)",
+          "descricao": "Nome da automação."
+        },
+        {
+          "nome": "AutomationCustomerKey",
+          "tipo": "Text(400)",
+          "descricao": "Chave externa, única, da automação."
+        },
+        {
+          "nome": "AutomationInstanceID",
+          "tipo": "Text(36)",
+          "descricao": "Código único da execução da automação."
+        },
+        {
+          "nome": "ActivityType",
+          "tipo": "Number",
+          "descricao": "Número do tipo de atividade. Exemplos: 42 envio de email, 43 importação, 53 transferência de arquivo, 300 consulta SQL, 423 script."
+        },
+        {
+          "nome": "ActivityName",
+          "tipo": "Text(400)",
+          "descricao": "Nome da atividade."
+        },
+        {
+          "nome": "ActivityDescription",
+          "tipo": "Text(400)",
+          "descricao": "Descrição da atividade."
+        },
+        {
+          "nome": "ActivityCustomerKey",
+          "tipo": "Text(400)",
+          "descricao": "Chave externa, única, da atividade."
+        },
+        {
+          "nome": "ActivityInstanceStep",
+          "tipo": "Text(25)",
+          "descricao": "Posição na automação. Exemplo: 3.2 é a etapa 3, atividade 2."
+        },
+        {
+          "nome": "ActivityInstanceID",
+          "tipo": "Text(36)",
+          "descricao": "Código único da execução da atividade."
+        },
+        {
+          "nome": "ActivityInstanceStartTime_UTC",
+          "tipo": "Date",
+          "descricao": "Início da atividade, em UTC. Vazio se foi pulada."
+        },
+        {
+          "nome": "ActivityInstanceEndTime_UTC",
+          "tipo": "Date",
+          "descricao": "Fim da atividade, em UTC. Vazio se foi pulada ou ainda está rodando."
+        },
+        {
+          "nome": "ActivityInstanceStatus",
+          "tipo": "Text(256)",
+          "descricao": "Situação da atividade: Initialized, Executing, Complete, Error ou NotSelected."
+        },
+        {
+          "nome": "ActivityInstanceStatusDetails",
+          "tipo": "Text(4000)",
+          "descricao": "Mensagem de erro da atividade."
+        }
+      ]
+    },
+    {
+      "id": "_MobileAddress",
+      "apelido": "Celulares dos contatos",
+      "familia": "enderecos",
+      "status": "parcial",
+      "resumo": "Números de celular dos contatos e dados básicos do MobileConnect. Tabela que a Salesforce não divulga e para a qual não dá suporte.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "Mostra a situação atual. A confirmar: sem prazo documentado",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobileaddress"
+      ],
+      "campos": [
+        {
+          "nome": "_MobileID",
+          "tipo": "Number",
+          "descricao": "Número do contato no MobileConnect."
+        },
+        {
+          "nome": "_ContactID",
+          "tipo": "Number",
+          "descricao": "Número interno do contato. Não é a chave do contato (Contact Key)."
+        },
+        {
+          "nome": "_MobileNumber",
+          "tipo": "Text",
+          "descricao": "Número de celular, com código do país e sem o sinal de +. Exemplo de formato: 5531999999999."
+        },
+        {
+          "nome": "_Status",
+          "tipo": "Number",
+          "descricao": "Situação do contato: 1 ativo, 2 inativo, 3 excluído."
+        },
+        {
+          "nome": "_Source",
+          "tipo": "Number",
+          "descricao": "Origem do contato, em código numérico. Exemplos: 2 API, 4 importação, 13 opt-in pelo celular."
+        },
+        {
+          "nome": "_SourceObjectId",
+          "tipo": "Text",
+          "descricao": "Código do objeto de origem, quando _Source é 10."
+        },
+        {
+          "nome": "_Priority",
+          "tipo": "Number",
+          "descricao": "Ordem de uso quando a pessoa tem mais de um número. O 1 é o primeiro."
+        },
+        {
+          "nome": "_Channel",
+          "tipo": "Text",
+          "descricao": "Canal de comunicação. Não é mais usado."
+        },
+        {
+          "nome": "_CarrierID",
+          "tipo": "Number",
+          "descricao": "Código da operadora."
+        },
+        {
+          "nome": "_CountryCode",
+          "tipo": "Text",
+          "descricao": "Código do país com duas letras. Exemplo: BR."
+        },
+        {
+          "nome": "_CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação do registro."
+        },
+        {
+          "nome": "_CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem criou o registro."
+        },
+        {
+          "nome": "_ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "_ModifiedBy",
+          "tipo": "Text",
+          "descricao": "Quem fez a última alteração."
+        },
+        {
+          "nome": "_City",
+          "tipo": "Text",
+          "descricao": "Cidade do contato."
+        },
+        {
+          "nome": "_State",
+          "tipo": "Text",
+          "descricao": "Estado do contato."
+        },
+        {
+          "nome": "_ZipCode",
+          "tipo": "Text",
+          "descricao": "CEP do contato."
+        },
+        {
+          "nome": "_FirstName",
+          "tipo": "Text",
+          "descricao": "Primeiro nome do contato."
+        },
+        {
+          "nome": "_LastName",
+          "tipo": "Text",
+          "descricao": "Sobrenome do contato."
+        },
+        {
+          "nome": "_UTCOffset",
+          "tipo": "Number",
+          "descricao": "Diferença, em horas, entre o fuso da pessoa e o UTC."
+        },
+        {
+          "nome": "_IsHonorDST",
+          "tipo": "Boolean",
+          "descricao": "Se o fuso da pessoa tem horário de verão."
+        }
+      ]
+    },
+    {
+      "id": "_PushAddress",
+      "apelido": "Aparelhos com aplicativo",
+      "familia": "enderecos",
+      "status": "parcial",
+      "resumo": "Aparelhos com o aplicativo instalado e a situação de permissão para push: uma linha por aparelho, não por pessoa. Tabela que a Salesforce não divulga e para a qual não dá suporte.",
+      "escopo": "A confirmar: as fontes não declaram o escopo. Uma resposta da comunidade orienta rodar na BU em que o aplicativo está configurado",
+      "retencao": "Mostra a situação atual de cada aparelho, sem histórico. A confirmar: sem prazo documentado",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-push-data-views/#_pushaddress",
+        "https://salesforce.stackexchange.com/questions/174179"
+      ],
+      "campos": [
+        {
+          "nome": "_ContactID",
+          "tipo": "Text",
+          "descricao": "Número interno do contato. Não é a chave do contato (Contact Key).",
+          "observacao": "Guardado como texto aqui e como número em _MobileAddress. Pode ser preciso converter com CAST(_ContactID AS BIGINT)."
+        },
+        {
+          "nome": "_DeviceID",
+          "tipo": "Text(200)",
+          "descricao": "Código único da instalação do aplicativo no aparelho."
+        },
+        {
+          "nome": "_APID",
+          "tipo": "Text(38)",
+          "descricao": "Código do aplicativo no MobilePush.",
+          "observacao": "Se a BU tem mais de um aplicativo, filtre por este campo."
+        },
+        {
+          "nome": "_Status",
+          "tipo": "Text",
+          "descricao": "Situação do aparelho: 1 ativo, 2 inativo. Aparelho inativo não recebe nada.",
+          "observacao": "Valores observados pelo autor do guia, Mateusz Dąbrowski, em uma conta real; a Salesforce não os documenta."
+        },
+        {
+          "nome": "_Source",
+          "tipo": "Text",
+          "descricao": "Origem do registro.",
+          "observacao": "A confirmar: significado não documentado. O guia do Mateusz Dąbrowski só encontrou o valor 13 e recomenda não usar em regras."
+        },
+        {
+          "nome": "_SourceObjectId",
+          "tipo": "Text(200)",
+          "descricao": "Código do objeto de origem."
+        },
+        {
+          "nome": "_Platform",
+          "tipo": "Text(100)",
+          "descricao": "Sistema do aparelho, por exemplo iOS ou Android."
+        },
+        {
+          "nome": "_PlatformVersion",
+          "tipo": "Text(100)",
+          "descricao": "Versão do sistema."
+        },
+        {
+          "nome": "_Alias",
+          "tipo": "Text(100)",
+          "descricao": "Apelido definido pelo aplicativo."
+        },
+        {
+          "nome": "_OptOutStatusID",
+          "tipo": "Text",
+          "descricao": "Se o aparelho está com push recusado: 0 não, 1 sim."
+        },
+        {
+          "nome": "_OptOutMethodID",
+          "tipo": "Text",
+          "descricao": "Como o push foi recusado. Exemplos: 16 a pessoa desligou, 17 código do aparelho inválido.",
+          "observacao": "Nem toda recusa é decisão da pessoa: o sistema também desliga aparelhos inativos."
+        },
+        {
+          "nome": "_OptOutDate",
+          "tipo": "Date",
+          "descricao": "Data da recusa."
+        },
+        {
+          "nome": "_OptInStatusID",
+          "tipo": "Text",
+          "descricao": "Se o aparelho aceita push: 0 não, 2 sim."
+        },
+        {
+          "nome": "_OptInMethodID",
+          "tipo": "Text",
+          "descricao": "Como o push foi aceito. Exemplo: 13 registro do aparelho."
+        },
+        {
+          "nome": "_OptInDate",
+          "tipo": "Date",
+          "descricao": "Data do aceite."
+        },
+        {
+          "nome": "_Channel",
+          "tipo": "Text(20)",
+          "descricao": "Canal de comunicação (push)."
+        },
+        {
+          "nome": "_CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação do registro."
+        },
+        {
+          "nome": "_CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que criou o registro. -1000 é o sistema."
+        },
+        {
+          "nome": "_ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "_ModifiedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que fez a última alteração. -1000 é o sistema."
+        },
+        {
+          "nome": "_City",
+          "tipo": "Text(200)",
+          "descricao": "Cidade do contato."
+        },
+        {
+          "nome": "_State",
+          "tipo": "Text(200)",
+          "descricao": "Estado do contato."
+        },
+        {
+          "nome": "_ZipCode",
+          "tipo": "Text(20)",
+          "descricao": "CEP do contato."
+        },
+        {
+          "nome": "_FirstName",
+          "tipo": "Text(100)",
+          "descricao": "Primeiro nome do contato."
+        },
+        {
+          "nome": "_LastName",
+          "tipo": "Text(100)",
+          "descricao": "Sobrenome do contato."
+        },
+        {
+          "nome": "_UTCOffset",
+          "tipo": "Decimal(4,2)",
+          "descricao": "Diferença, em horas, entre o fuso do aparelho e o UTC."
+        },
+        {
+          "nome": "_IsHonorDST",
+          "tipo": "Boolean",
+          "descricao": "Se o fuso do aparelho tem horário de verão."
+        },
+        {
+          "nome": "_SystemToken",
+          "tipo": "Text(4000)",
+          "descricao": "Código da Apple ou do Google usado para entregar o push.",
+          "observacao": "Muda com o tempo. Para identificar o aparelho, use _DeviceID."
+        },
+        {
+          "nome": "_ProviderToken",
+          "tipo": "Text(200)",
+          "descricao": "Código do provedor para o aparelho."
+        },
+        {
+          "nome": "_Badge",
+          "tipo": "Number",
+          "descricao": "Número mostrado no ícone do aplicativo."
+        },
+        {
+          "nome": "_LocationEnabled",
+          "tipo": "Boolean",
+          "descricao": "Se a pessoa permitiu o uso da localização."
+        },
+        {
+          "nome": "_TimeZone",
+          "tipo": "Text(50)",
+          "descricao": "Fuso horário informado pelo aparelho."
+        },
+        {
+          "nome": "_Device",
+          "tipo": "Text(100)",
+          "descricao": "Nome do aparelho. Costuma vir vazio."
+        },
+        {
+          "nome": "_HardwareId",
+          "tipo": "Text(100)",
+          "descricao": "Fabricante e modelo do aparelho."
+        },
+        {
+          "nome": "_DeviceType",
+          "tipo": "Text(20)",
+          "descricao": "Tipo do aparelho. Costuma vir vazio."
+        }
+      ]
+    },
+    {
+      "id": "_SMSSubscriptionLog",
+      "apelido": "Inscrições de SMS",
+      "familia": "mobile",
+      "status": "principal",
+      "resumo": "Inscrições de SMS por número de celular e palavra-chave: quem aceitou, quem recusou e quando.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "Mais de 6 meses (a documentação oficial não informa o limite)",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_sms_subscription_log.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smssubscriptionlog"
+      ],
+      "campos": [
+        {
+          "nome": "LogDate",
+          "tipo": "Date",
+          "descricao": "Data do registro."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text",
+          "descricao": "Chave do assinante dono do número.",
+          "observacao": "Traz um texto de aviso, e não a chave, quando o número é de mais de uma pessoa ou não tem cadastro."
+        },
+        {
+          "nome": "MobileSubscriptionID",
+          "tipo": "Number",
+          "descricao": "Código do registro de inscrição."
+        },
+        {
+          "nome": "SubscriptionDefinitionID",
+          "tipo": "Text(36)",
+          "descricao": "Código da palavra-chave (keyword).",
+          "observacao": "Para ver o nome da palavra-chave, cruze com KeywordID e SharedKeyword de _SMSMessageTracking."
+        },
+        {
+          "nome": "MobileNumber",
+          "tipo": "Phone",
+          "descricao": "Número de celular."
+        },
+        {
+          "nome": "OptOutStatusID",
+          "tipo": "Number",
+          "descricao": "Se o número recusou SMS: 0 não, 1 sim. Os valores 10 e 11 indicam registro em exclusão."
+        },
+        {
+          "nome": "OptOutMethodID",
+          "tipo": "Number",
+          "descricao": "Como a recusa foi feita, em código. Vazio indica que a pessoa respondeu com a palavra de saída."
+        },
+        {
+          "nome": "OptOutDate",
+          "tipo": "Date",
+          "descricao": "Data da recusa."
+        },
+        {
+          "nome": "OptInStatusID",
+          "tipo": "Number",
+          "descricao": "Se o número aceitou SMS: 0 não, 1 pendente, 2 sim. Os valores 10 a 12 indicam registro em exclusão."
+        },
+        {
+          "nome": "OptInMethodID",
+          "tipo": "Number",
+          "descricao": "Como o aceite foi feito, em código. Exemplos: 2 API, 4 importação, 12 pelo celular."
+        },
+        {
+          "nome": "OptInDate",
+          "tipo": "Date",
+          "descricao": "Data do aceite."
+        },
+        {
+          "nome": "Source",
+          "tipo": "Number",
+          "descricao": "Origem da inscrição, em código numérico."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação da inscrição.",
+          "observacao": "A documentação oficial descreve como data de criação da mensagem."
+        },
+        {
+          "nome": "ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração da inscrição.",
+          "observacao": "A documentação oficial descreve como data de alteração da mensagem."
+        }
+      ]
+    },
+    {
+      "id": "_MobileSubscription",
+      "apelido": "Inscrições de SMS (antiga)",
+      "familia": "mobile",
+      "status": "parcial",
+      "resumo": "Versão antiga das inscrições de SMS. Tabela que a Salesforce não divulga e para a qual não dá suporte. Prefira _SMSSubscriptionLog.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "A confirmar: sem prazo documentado",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_mobilesubscription"
+      ],
+      "campos": [
+        {
+          "nome": "_SubscriptionDefinitionID",
+          "tipo": "Text",
+          "descricao": "Código do registro de inscrição.",
+          "observacao": "O guia do Mateusz Dąbrowski descreve assim aqui; em _SMSSubscriptionLog, o campo equivalente é o código da palavra-chave."
+        },
+        {
+          "nome": "_MobileNumber",
+          "tipo": "Text",
+          "descricao": "Número de celular."
+        },
+        {
+          "nome": "_OptOutStatusID",
+          "tipo": "Text",
+          "descricao": "Se o número recusou SMS: 0 não, 1 sim. Os valores 10 e 11 indicam registro em exclusão."
+        },
+        {
+          "nome": "_OptOutMethodID",
+          "tipo": "Text",
+          "descricao": "Como a recusa foi feita, em código. Vazio indica que a pessoa respondeu com a palavra de saída."
+        },
+        {
+          "nome": "_OptOutDate",
+          "tipo": "Date",
+          "descricao": "Data da recusa."
+        },
+        {
+          "nome": "_OptInStatusID",
+          "tipo": "Text",
+          "descricao": "Se o número aceitou SMS: 0 não, 1 pendente, 2 sim. Os valores 10 a 12 indicam registro em exclusão."
+        },
+        {
+          "nome": "_OptInMethodID",
+          "tipo": "Text",
+          "descricao": "Como o aceite foi feito, em código. Exemplos: 2 API, 4 importação, 12 pelo celular."
+        },
+        {
+          "nome": "_OptInDate",
+          "tipo": "Date",
+          "descricao": "Data do aceite."
+        },
+        {
+          "nome": "_Source",
+          "tipo": "Text",
+          "descricao": "Origem da inscrição, em código numérico."
+        },
+        {
+          "nome": "_CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação da inscrição."
+        },
+        {
+          "nome": "_CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem criou a inscrição."
+        },
+        {
+          "nome": "_ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "_ModifiedBy",
+          "tipo": "Text",
+          "descricao": "Quem fez a última alteração."
+        }
+      ]
+    },
+    {
+      "id": "_UndeliverableSMS",
+      "apelido": "SMS não entregues",
+      "familia": "mobile",
+      "status": "principal",
+      "resumo": "Números que não receberam SMS e quantas vezes a entrega falhou.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "Mostra a situação atual de cada número. A confirmar: sem prazo documentado",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_undeliverable_sms.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_undeliverablesms"
+      ],
+      "campos": [
+        {
+          "nome": "MobileNumber",
+          "tipo": "Phone",
+          "descricao": "Número de celular."
+        },
+        {
+          "nome": "Undeliverable",
+          "tipo": "Boolean",
+          "descricao": "Se o número está retido, ou seja, se o envio para ele foi suspenso."
+        },
+        {
+          "nome": "BounceCount",
+          "tipo": "Number",
+          "descricao": "Quantas vezes a entrega falhou."
+        },
+        {
+          "nome": "FirstBounceDate",
+          "tipo": "Date",
+          "descricao": "Data da primeira falha."
+        },
+        {
+          "nome": "HoldDate",
+          "tipo": "Date",
+          "descricao": "Data ligada à suspensão do número.",
+          "observacao": "A confirmar: a documentação oficial diz que é quando o envio foi suspenso; o guia do Mateusz Dąbrowski diz que é quando o número volta a poder receber."
+        }
+      ]
+    },
+    {
+      "id": "_SubscriberSMS",
+      "apelido": "SMS (antiga, vazia)",
+      "familia": "mobile",
+      "status": "parcial",
+      "resumo": "Tabela antiga de SMS, anterior ao MobileConnect. Segundo o guia do Mateusz Dąbrowski, não é mais atualizada e fica vazia. Não use.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "Não se aplica: a tabela fica vazia",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_subscribersms"
+      ],
+      "campos": [
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text",
+          "descricao": "Chave do assinante usada pela empresa."
+        },
+        {
+          "nome": "MobileNumber",
+          "tipo": "Phone",
+          "descricao": "Número de celular."
+        },
+        {
+          "nome": "TransactionalOptIn",
+          "tipo": "Boolean",
+          "descricao": "Se a pessoa aceitou SMS transacional."
+        },
+        {
+          "nome": "TransactionalOptInDate",
+          "tipo": "Date",
+          "descricao": "Data do aceite de SMS transacional."
+        },
+        {
+          "nome": "TransactionalOptOutDate",
+          "tipo": "Date",
+          "descricao": "Data da recusa de SMS transacional."
+        },
+        {
+          "nome": "MarketingOptIn",
+          "tipo": "Boolean",
+          "descricao": "Se a pessoa aceitou SMS de marketing."
+        },
+        {
+          "nome": "MarketingOptInDate",
+          "tipo": "Date",
+          "descricao": "Data do aceite de SMS de marketing."
+        },
+        {
+          "nome": "MarketingOptOutDate",
+          "tipo": "Date",
+          "descricao": "Data da recusa de SMS de marketing."
+        },
+        {
+          "nome": "SMSCarrierName",
+          "tipo": "Text",
+          "descricao": "Nome da operadora."
+        }
+      ]
+    },
+    {
+      "id": "_PushTag",
+      "apelido": "Etiquetas dos aparelhos",
+      "familia": "push",
+      "status": "parcial",
+      "resumo": "Etiquetas (tags) que o aplicativo põe em cada aparelho, por exemplo interesses: uma linha por etiqueta por aparelho. Tabela que a Salesforce não divulga e para a qual não dá suporte.",
+      "escopo": "A confirmar: as fontes não declaram o escopo",
+      "retencao": "A confirmar: sem prazo documentado",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-push-data-views/#_pushtag",
+        "https://salesforce.stackexchange.com/questions/174179"
+      ],
+      "campos": [
+        {
+          "nome": "_DeviceID",
+          "tipo": "Text(200)",
+          "descricao": "Código do aparelho a que a etiqueta pertence."
+        },
+        {
+          "nome": "_APID",
+          "tipo": "Text(38)",
+          "descricao": "Código do aplicativo no MobilePush."
+        },
+        {
+          "nome": "_Value",
+          "tipo": "Text(128)",
+          "descricao": "Texto da etiqueta."
+        },
+        {
+          "nome": "_CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data em que a etiqueta foi criada."
+        },
+        {
+          "nome": "_CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que criou a etiqueta."
+        },
+        {
+          "nome": "_ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "_ModifiedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que fez a última alteração."
+        }
+      ]
+    },
+    {
+      "id": "_SMSMessageTracking",
+      "apelido": "Histórico de SMS",
+      "familia": "rastreamento",
+      "status": "principal",
+      "resumo": "Histórico de cada SMS enviado ou recebido pelo MobileConnect: texto, número, horários e situação da entrega.",
+      "escopo": "BU: só os dados da BU em que a consulta roda",
+      "retencao": "Sem limite: a documentação oficial diz que guarda por tempo indefinido",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_sms_message_tracking.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smsmessagetracking"
+      ],
+      "campos": [
+        {
+          "nome": "MobileMessageTrackingID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código único de cada SMS."
+        },
+        {
+          "nome": "EID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Número da conta principal (Enterprise ID)."
+        },
+        {
+          "nome": "MID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Número da BU (Member ID)."
+        },
+        {
+          "nome": "Mobile",
+          "tipo": "Phone",
+          "descricao": "Número de celular da pessoa."
+        },
+        {
+          "nome": "MessageID",
+          "tipo": "Number",
+          "descricao": "Código da mensagem. Repete para todos que receberam a mesma mensagem."
+        },
+        {
+          "nome": "MessageTypeID",
+          "tipo": "Number",
+          "descricao": "Tipo de mensagem, em código. 0 quando não definido."
+        },
+        {
+          "nome": "KeywordID",
+          "tipo": "Text(36)",
+          "descricao": "Código da palavra-chave (keyword). O nome legível está em SharedKeyword."
+        },
+        {
+          "nome": "CodeID",
+          "tipo": "Text(36)",
+          "descricao": "Código interno do número remetente. O número legível está em ShortCode."
+        },
+        {
+          "nome": "ConversationID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código antigo de conversa.",
+          "observacao": "Não é mais usado, segundo a documentação oficial."
+        },
+        {
+          "nome": "ConversationStateID",
+          "tipo": "Text(36)",
+          "descricao": "Código que junta as mensagens enviadas e recebidas de uma mesma conversa."
+        },
+        {
+          "nome": "CampaignID",
+          "tipo": "Number",
+          "descricao": "Campanha ligada ao SMS.",
+          "observacao": "Só vem preenchido quando o SMS é enviado para uma Data Extension como público."
+        },
+        {
+          "nome": "Sent",
+          "tipo": "Boolean",
+          "descricao": "Se o SMS foi enviado (1) ou não (0)."
+        },
+        {
+          "nome": "Delivered",
+          "tipo": "Boolean",
+          "descricao": "Se o SMS foi entregue (1) ou não (0).",
+          "observacao": "O guia do Mateusz Dąbrowski alerta que a entrega final depende do que a operadora informa."
+        },
+        {
+          "nome": "Undelivered",
+          "tipo": "Boolean",
+          "descricao": "Se o SMS não foi entregue (1)."
+        },
+        {
+          "nome": "Outbound",
+          "tipo": "Boolean",
+          "descricao": "Se a mensagem saiu da empresa para a pessoa (1)."
+        },
+        {
+          "nome": "Inbound",
+          "tipo": "Boolean",
+          "descricao": "Se a mensagem veio da pessoa para a empresa (1)."
+        },
+        {
+          "nome": "CreateDateTime",
+          "tipo": "Date",
+          "descricao": "Data e hora de criação do registro."
+        },
+        {
+          "nome": "ModifiedDateTime",
+          "tipo": "Date",
+          "descricao": "Data e hora da última alteração do registro."
+        },
+        {
+          "nome": "ActionDateTime",
+          "tipo": "Date",
+          "descricao": "Data e hora em que o Marketing Cloud recebeu o aviso de entrega ou de falha. Não é a hora em que a pessoa leu."
+        },
+        {
+          "nome": "MessageText",
+          "tipo": "Text(160)",
+          "descricao": "Texto do SMS, já com a personalização aplicada."
+        },
+        {
+          "nome": "IsTest",
+          "tipo": "Boolean",
+          "descricao": "Se era uma mensagem de teste."
+        },
+        {
+          "nome": "MobileMessageRecurrenceID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código da agenda de repetição da mensagem."
+        },
+        {
+          "nome": "ResponseToMobileMessageTrackingID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código do SMS ao qual esta mensagem responde. Liga a resposta ao envio original (MobileMessageTrackingID)."
+        },
+        {
+          "nome": "IsValid",
+          "tipo": "Boolean",
+          "descricao": "Se a mensagem é válida.",
+          "observacao": "O guia do Mateusz Dąbrowski relata 1 para recebidas e 0 para enviadas."
+        },
+        {
+          "nome": "InvalidationCode",
+          "tipo": "Number",
+          "descricao": "Código de invalidação.",
+          "observacao": "O guia do Mateusz Dąbrowski relata que vem sempre vazio."
+        },
+        {
+          "nome": "SendID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código do envio de SMS.",
+          "observacao": "Só vem preenchido em envios pela atividade Send SMS do Automation Studio ou para Data Extension como público."
+        },
+        {
+          "nome": "SendSplitID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código da parte, quando o envio foi dividido.",
+          "observacao": "Só vem preenchido quando o SMS é enviado para uma Data Extension como público."
+        },
+        {
+          "nome": "SendSegmentID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código do segmento da mensagem.",
+          "observacao": "Só vem preenchido quando o SMS é enviado para uma Data Extension como público."
+        },
+        {
+          "nome": "SendJobID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código do job de SMS.",
+          "observacao": "Não confunda com o JobID de email. Só vem preenchido em envios pela atividade Send SMS do Automation Studio ou para Data Extension como público."
+        },
+        {
+          "nome": "SendGroupID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código do grupo do envio.",
+          "observacao": "Só vem preenchido quando o SMS é enviado para uma Data Extension como público."
+        },
+        {
+          "nome": "SendPersonID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código da pessoa no envio.",
+          "observacao": "Só vem preenchido quando o SMS é enviado para uma Data Extension como público."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Número interno e único do assinante.",
+          "observacao": "Pode vir vazio, por exemplo quando um número sem cadastro manda mensagem."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante usada pela empresa."
+        },
+        {
+          "nome": "SMSStandardStatusCodeId",
+          "tipo": "Number",
+          "descricao": "Código da situação da entrega. Exemplo: 4000 é entregue ao aparelho."
+        },
+        {
+          "nome": "Description",
+          "tipo": "Text",
+          "descricao": "Descrição da situação da entrega."
+        },
+        {
+          "nome": "Name",
+          "tipo": "Text",
+          "descricao": "Nome da mensagem ou da atividade de jornada."
+        },
+        {
+          "nome": "ShortCode",
+          "tipo": "Text",
+          "descricao": "Número remetente (curto ou longo).",
+          "observacao": "A documentação oficial diz que não é preenchido em alguns tipos de mensagem. Nesse caso, use CodeID."
+        },
+        {
+          "nome": "SharedKeyword",
+          "tipo": "Text",
+          "descricao": "Palavra-chave (keyword) usada na mensagem."
+        },
+        {
+          "nome": "Ordinal",
+          "tipo": "Number",
+          "descricao": "Número da parte em SMS longo dividido. Começa em 0."
+        },
+        {
+          "nome": "FromName",
+          "tipo": "Text",
+          "descricao": "Nome do remetente, com até 11 caracteres."
+        },
+        {
+          "nome": "JBActivityID",
+          "tipo": "Text(36)",
+          "descricao": "Código da atividade de jornada que enviou o SMS.",
+          "observacao": "O guia do Mateusz Dąbrowski relata que vem vazio em atividades de SMS criadas antes de outubro de 2020."
+        },
+        {
+          "nome": "JBDefinitionID",
+          "tipo": "Text(36)",
+          "descricao": "Código da versão da jornada que enviou o SMS. Corresponde ao VersionID de _Journey.",
+          "observacao": "O nome sugere a jornada, mas a documentação oficial confirma que é a versão."
+        },
+        {
+          "nome": "SMSJobID",
+          "tipo": "Text(36)",
+          "descricao": "Código do job de SMS, para cruzar com o SMS Send Log.",
+          "observacao": "Só preenchido em envios a partir do primeiro semestre de 2023 (Spring 2023)."
+        },
+        {
+          "nome": "SMSBatchID",
+          "tipo": "Decimal(19,0)",
+          "descricao": "Código do lote, para cruzar com o SMS Send Log.",
+          "observacao": "Só preenchido em envios a partir do primeiro semestre de 2023 (Spring 2023)."
+        },
+        {
+          "nome": "SendDateTime",
+          "tipo": "Date",
+          "descricao": "Data e hora em que o SMS foi entregue ao intermediário das operadoras (agregador)."
+        },
+        {
+          "nome": "DeliveredDateTime",
+          "tipo": "Date",
+          "descricao": "Data e hora da confirmação de entrega. Só preenchido quando houve entrega."
+        }
+      ]
+    },
+    {
+      "id": "_SocialNetworkImpressions",
+      "apelido": "Visualizações em redes",
+      "familia": "rastreamento",
+      "status": "principal",
+      "resumo": "Visualizações de trechos de email compartilhados em redes sociais pelo recurso Social Forward.",
+      "escopo": "A confirmar: a página oficial não informa o escopo",
+      "retencao": "6 meses pela regra geral. A confirmar: a página oficial não informa prazo próprio",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_social_network_impressions.htm&type=5"
+      ],
+      "campos": [
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio (job) de email. É a chave que leva aos detalhes do envio em _Job."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista usada no envio."
+        },
+        {
+          "nome": "RegionTitle",
+          "tipo": "Text",
+          "descricao": "Título do trecho compartilhado."
+        },
+        {
+          "nome": "RegionDescription",
+          "tipo": "Text",
+          "descricao": "Descrição do trecho compartilhado."
+        },
+        {
+          "nome": "RegionHTML",
+          "tipo": "Text",
+          "descricao": "HTML do trecho compartilhado."
+        },
+        {
+          "nome": "ContentRegionID",
+          "tipo": "Number",
+          "descricao": "Código do trecho compartilhado."
+        },
+        {
+          "nome": "SocialSharingSiteID",
+          "tipo": "Number",
+          "descricao": "Número da rede social."
+        },
+        {
+          "nome": "SiteName",
+          "tipo": "Text",
+          "descricao": "Nome da rede social."
+        },
+        {
+          "nome": "CountryCode",
+          "tipo": "Text",
+          "descricao": "Código do país da rede social."
+        },
+        {
+          "nome": "ReferringURL",
+          "tipo": "Text",
+          "descricao": "Endereço de onde veio o acesso."
+        },
+        {
+          "nome": "IPAddress",
+          "tipo": "Text(50)",
+          "descricao": "Endereço IP de onde o trecho foi compartilhado."
+        },
+        {
+          "nome": "TransactionTime",
+          "tipo": "Date",
+          "descricao": "Data e hora do compartilhamento."
+        },
+        {
+          "nome": "PublishedSocialContentStatusID",
+          "tipo": "Text",
+          "descricao": "Código da situação do conteúdo publicado."
+        },
+        {
+          "nome": "ShortCode",
+          "tipo": "Text",
+          "descricao": "Situação do conteúdo: ativo, inativo ou excluído."
+        },
+        {
+          "nome": "PublishTime",
+          "tipo": "Date",
+          "descricao": "Data e hora da publicação."
+        }
+      ]
+    },
+    {
+      "id": "_SocialNetworkTracking",
+      "apelido": "Compartilhamentos em redes",
+      "familia": "rastreamento",
+      "status": "principal",
+      "resumo": "Quem compartilhou trechos de email em redes sociais pelo recurso Social Forward.",
+      "escopo": "A confirmar: a página oficial não informa o escopo",
+      "retencao": "6 meses pela regra geral. A confirmar: a página oficial não informa prazo próprio",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_social_network_tracking.htm&type=5"
+      ],
+      "campos": [
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "EmailAddress",
+          "descricao": "Chave do assinante: o identificador usado pela empresa para reconhecer a pessoa.",
+          "observacao": "A documentação oficial indica o tipo como Email; em todas as outras tabelas é texto."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista usada no envio."
+        },
+        {
+          "nome": "BatchID",
+          "tipo": "Number",
+          "descricao": "Número do lote dentro do envio."
+        },
+        {
+          "nome": "SocialSharingSiteID",
+          "tipo": "Number",
+          "descricao": "Número da rede social."
+        },
+        {
+          "nome": "SiteName",
+          "tipo": "Text",
+          "descricao": "Nome da rede social."
+        },
+        {
+          "nome": "CountryCode",
+          "tipo": "Text",
+          "descricao": "Código do país da rede social."
+        },
+        {
+          "nome": "PublishedSocialContentID",
+          "tipo": "Text",
+          "descricao": "Número do conteúdo publicado."
+        },
+        {
+          "nome": "RegionTitle",
+          "tipo": "Text",
+          "descricao": "Título do trecho compartilhado."
+        },
+        {
+          "nome": "RegionDescription",
+          "tipo": "Text",
+          "descricao": "Descrição do trecho compartilhado."
+        },
+        {
+          "nome": "RegionHTML",
+          "tipo": "Text",
+          "descricao": "HTML do trecho compartilhado."
+        },
+        {
+          "nome": "ContentRegionID",
+          "tipo": "Text",
+          "descricao": "Código do trecho compartilhado."
+        },
+        {
+          "nome": "OYBMemberID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da BU envolvida no compartilhamento."
+        },
+        {
+          "nome": "TransactionTime",
+          "tipo": "Date",
+          "descricao": "Data e hora do compartilhamento."
+        },
+        {
+          "nome": "IsUnique",
+          "tipo": "Boolean",
+          "descricao": "Se foi a primeira vez (1) ou uma repetição (0)."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text",
+          "descricao": "Domínio de onde o conteúdo foi compartilhado."
+        },
+        {
+          "nome": "PublishedSocialContentStatusID",
+          "tipo": "Text",
+          "descricao": "Código da situação do conteúdo publicado."
+        },
+        {
+          "nome": "ShortCode",
+          "tipo": "Text",
+          "descricao": "Situação do conteúdo: ativo, inativo ou excluído."
+        },
+        {
+          "nome": "PublishTime",
+          "tipo": "Date",
+          "descricao": "Data e hora da publicação."
+        }
+      ]
+    },
+    {
+      "id": "_SurveyResponse",
+      "apelido": "Respostas de pesquisas",
+      "familia": "envio",
+      "status": "parcial",
+      "resumo": "Respostas a pesquisas feitas dentro de emails: uma linha por opção de resposta. A Salesforce não documenta esta tabela; os campos vêm de duas fontes da comunidade.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "6 meses. A confirmar: só o dataviews.pro informa",
+      "fonte": [
+        "https://dataviews.pro/views/surveyresponse/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ],
+      "campos": [
+        {
+          "nome": "AccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da conta principal da empresa no Marketing Cloud."
+        },
+        {
+          "nome": "OYBAccountID",
+          "tipo": "Number",
+          "descricao": "Número (MID) da unidade de negócio (BU) filha dona do registro.",
+          "observacao": "Vem vazio quando a consulta é feita na BU principal, segundo o dataviews.pro."
+        },
+        {
+          "nome": "JobID",
+          "tipo": "Number",
+          "descricao": "Número do envio (job) de email. É a chave que leva aos detalhes do envio em _Job."
+        },
+        {
+          "nome": "ListID",
+          "tipo": "Number",
+          "descricao": "Número da lista usada no envio."
+        },
+        {
+          "nome": "BatchID",
+          "tipo": "Number",
+          "descricao": "Número do lote dentro do envio."
+        },
+        {
+          "nome": "SubscriberID",
+          "tipo": "Number",
+          "descricao": "Número interno e único do assinante."
+        },
+        {
+          "nome": "SubscriberKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do assinante: o identificador usado pela empresa para reconhecer a pessoa."
+        },
+        {
+          "nome": "EventDate",
+          "tipo": "Date",
+          "descricao": "Data e hora da resposta."
+        },
+        {
+          "nome": "Domain",
+          "tipo": "Text(128)",
+          "descricao": "Domínio ligado à resposta."
+        },
+        {
+          "nome": "SurveyID",
+          "tipo": "Number",
+          "descricao": "Número da pesquisa."
+        },
+        {
+          "nome": "SurveyName",
+          "tipo": "Text(100)",
+          "descricao": "Nome da pesquisa."
+        },
+        {
+          "nome": "IsUnique",
+          "tipo": "Number",
+          "descricao": "Se a resposta é única.",
+          "observacao": "Nesta tabela o campo é número, e não Boolean."
+        },
+        {
+          "nome": "QuestionID",
+          "tipo": "Number",
+          "descricao": "Número da pergunta."
+        },
+        {
+          "nome": "QuestionName",
+          "tipo": "Text(50)",
+          "descricao": "Nome da pergunta."
+        },
+        {
+          "nome": "Question",
+          "tipo": "Text(4000)",
+          "descricao": "Texto da pergunta."
+        },
+        {
+          "nome": "AnswerID",
+          "tipo": "Number",
+          "descricao": "Número da opção de resposta."
+        },
+        {
+          "nome": "AnswerName",
+          "tipo": "Text(4000)",
+          "descricao": "Nome da opção de resposta."
+        },
+        {
+          "nome": "Answer",
+          "tipo": "Text(4000)",
+          "descricao": "Valor da resposta."
+        },
+        {
+          "nome": "AnswerData",
+          "tipo": "Text",
+          "descricao": "Texto livre digitado na resposta."
+        }
+      ]
+    },
+    {
+      "id": "_Coupon",
+      "apelido": "Cupons",
+      "familia": "envio",
+      "status": "parcial",
+      "resumo": "Cadastro de cupons usados em conteúdo de email. A Salesforce não documenta esta tabela; os campos vêm de duas fontes da comunidade. O dataviews.pro avisa que muitas contas não têm nenhuma linha aqui.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://dataviews.pro/views/coupon/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ],
+      "campos": [
+        {
+          "nome": "Name",
+          "tipo": "Text(128)",
+          "descricao": "Nome do cupom."
+        },
+        {
+          "nome": "ExternalKey",
+          "tipo": "Text(36)",
+          "descricao": "Chave externa do cupom."
+        },
+        {
+          "nome": "Description",
+          "tipo": "Text",
+          "descricao": "Descrição do cupom."
+        },
+        {
+          "nome": "BeginDate",
+          "tipo": "Date",
+          "descricao": "Data de início da validade."
+        },
+        {
+          "nome": "ExpirationDate",
+          "tipo": "Date",
+          "descricao": "Data de fim da validade."
+        }
+      ]
+    },
+    {
+      "id": "_MobileAddressApplication",
+      "apelido": "Celulares e aplicativos",
+      "familia": "enderecos",
+      "status": "parcial",
+      "resumo": "Pelo nome dos campos, liga números de celular a aplicativos. A confirmar: só aparece em um diagrama da comunidade, de 2023.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ],
+      "campos": [
+        {
+          "nome": "_ContactID",
+          "tipo": "Text",
+          "descricao": "Número interno do contato. Não é a chave do contato (Contact Key)."
+        },
+        {
+          "nome": "_MobileNumber",
+          "tipo": "Text(15)",
+          "descricao": "Número de celular."
+        },
+        {
+          "nome": "_MobileApplicationID",
+          "tipo": "Text",
+          "descricao": "Código do aplicativo."
+        },
+        {
+          "nome": "_CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação do registro."
+        },
+        {
+          "nome": "_CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que criou o registro."
+        }
+      ]
+    },
+    {
+      "id": "_ChatMessagingSubscription",
+      "apelido": "Inscrições de WhatsApp",
+      "familia": "chat",
+      "status": "parcial",
+      "resumo": "Inscrições em canais de conversa, como o WhatsApp: quem aceitou ou recusou, por número e canal. A Salesforce não documenta esta tabela; os campos vêm de duas fontes da comunidade.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "Mostra a situação atual. A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://dataviews.pro/views/chatmessagingsubscription/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3",
+        "https://salesforce.stackexchange.com/questions/428252"
+      ],
+      "campos": [
+        {
+          "nome": "_MobileNumber",
+          "tipo": "Text(15)",
+          "descricao": "Número de celular, com código do país e sem o sinal de +."
+        },
+        {
+          "nome": "_ChannelId",
+          "tipo": "Text",
+          "descricao": "Código do canal de conversa."
+        },
+        {
+          "nome": "_ChannelType",
+          "tipo": "Text",
+          "descricao": "Tipo do canal, por exemplo WhatsApp."
+        },
+        {
+          "nome": "_OptOutStatusID",
+          "tipo": "Number",
+          "descricao": "Situação da recusa, em código.",
+          "observacao": "A confirmar: o tipo diverge entre as fontes (Number ou Text)."
+        },
+        {
+          "nome": "_OptOutMethodID",
+          "tipo": "Number",
+          "descricao": "Como a recusa foi feita, em código.",
+          "observacao": "A confirmar: o tipo diverge entre as fontes (Number ou Text)."
+        },
+        {
+          "nome": "_OptOutDate",
+          "tipo": "Date",
+          "descricao": "Data da recusa."
+        },
+        {
+          "nome": "_OptinStatusID",
+          "tipo": "Number",
+          "descricao": "Situação do aceite, em código.",
+          "observacao": "A confirmar: o tipo diverge entre as fontes (Number ou Text)."
+        },
+        {
+          "nome": "_OptinMethodID",
+          "tipo": "Number",
+          "descricao": "Como o aceite foi feito, em código.",
+          "observacao": "A confirmar: o tipo diverge entre as fontes (Number ou Text)."
+        },
+        {
+          "nome": "_OptinDate",
+          "tipo": "Date",
+          "descricao": "Data do aceite."
+        },
+        {
+          "nome": "_Source",
+          "tipo": "Number",
+          "descricao": "Origem da inscrição, em código.",
+          "observacao": "A confirmar: o tipo diverge entre as fontes (Number ou Text)."
+        },
+        {
+          "nome": "_SourceObjectId",
+          "tipo": "Text",
+          "descricao": "Código do objeto de origem."
+        },
+        {
+          "nome": "_CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação do registro."
+        },
+        {
+          "nome": "_CreatedBy",
+          "tipo": "Number",
+          "descricao": "Quem ou o que criou o registro.",
+          "observacao": "A confirmar: o tipo diverge entre as fontes (Number ou Text)."
+        },
+        {
+          "nome": "_ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "_ModifiedBy",
+          "tipo": "Number",
+          "descricao": "Quem ou o que fez a última alteração.",
+          "observacao": "A confirmar: o tipo diverge entre as fontes (Number ou Text)."
+        }
+      ]
+    },
+    {
+      "id": "_MobileLineAddressContactSubscriptionView",
+      "apelido": "Seguidores no LINE",
+      "familia": "chat",
+      "status": "parcial",
+      "resumo": "Seguidores da marca no LINE, ativos e bloqueados. Só existe depois que alguém da BU abre o aplicativo GroupConnect.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "Mostra a situação atual. A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_groupconnect_contact_subscriptions.htm&type=5"
+      ],
+      "campos": [
+        {
+          "nome": "ChannelID",
+          "tipo": "Text",
+          "descricao": "Código do canal LINE."
+        },
+        {
+          "nome": "ContactID",
+          "tipo": "Number",
+          "descricao": "Número interno do contato, criado pelo sistema."
+        },
+        {
+          "nome": "ContactKey",
+          "tipo": "Text",
+          "descricao": "Chave do contato (Contact Key)."
+        },
+        {
+          "nome": "AddressID",
+          "tipo": "Text",
+          "descricao": "Código da pessoa no LINE."
+        },
+        {
+          "nome": "IsActive",
+          "tipo": "Number",
+          "descricao": "Se o seguidor está ativo (1) ou não (0)."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data em que a pessoa começou a seguir a conta."
+        },
+        {
+          "nome": "ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        }
+      ]
+    },
+    {
+      "id": "_MobileLineOrphanContactView",
+      "apelido": "Contatos órfãos do LINE",
+      "familia": "chat",
+      "status": "principal",
+      "resumo": "Contatos do LINE que ficaram órfãos porque a importação trouxe mais de uma chave para a mesma pessoa.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_orphaned_contact.htm&type=5"
+      ],
+      "campos": [
+        {
+          "nome": "ContactID",
+          "tipo": "Number",
+          "descricao": "Número interno do contato, criado pelo sistema."
+        },
+        {
+          "nome": "ContactKey",
+          "tipo": "Text",
+          "descricao": "Chave do contato (Contact Key)."
+        },
+        {
+          "nome": "AddressID",
+          "tipo": "Text",
+          "descricao": "Código da pessoa no LINE."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data em que a pessoa começou a seguir a conta."
+        }
+      ]
+    },
+    {
+      "id": "_MobileLineAddress",
+      "apelido": "Endereços do LINE",
+      "familia": "chat",
+      "status": "parcial",
+      "resumo": "Cadastro de endereços do LINE. A confirmar: só aparece em um diagrama da comunidade, de 2023.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ],
+      "campos": [
+        {
+          "nome": "AddressId",
+          "tipo": "Text(100)",
+          "descricao": "Código da pessoa no LINE."
+        },
+        {
+          "nome": "IsActive",
+          "tipo": "Boolean",
+          "descricao": "Se o registro está ativo."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação do registro."
+        },
+        {
+          "nome": "CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que criou o registro."
+        },
+        {
+          "nome": "ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "ModifiedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que fez a última alteração."
+        }
+      ]
+    },
+    {
+      "id": "_MobileLineAddressContact",
+      "apelido": "Contatos do LINE",
+      "familia": "chat",
+      "status": "parcial",
+      "resumo": "Liga cada endereço do LINE a um contato. A confirmar: só aparece em um diagrama da comunidade, de 2023.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ],
+      "campos": [
+        {
+          "nome": "AddressId",
+          "tipo": "Text(100)",
+          "descricao": "Código da pessoa no LINE."
+        },
+        {
+          "nome": "ContactID",
+          "tipo": "Text",
+          "descricao": "Número interno do contato."
+        },
+        {
+          "nome": "ContactKey",
+          "tipo": "Text(254)",
+          "descricao": "Chave do contato (Contact Key)."
+        },
+        {
+          "nome": "IsActive",
+          "tipo": "Boolean",
+          "descricao": "Se o registro está ativo."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação do registro."
+        },
+        {
+          "nome": "CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que criou o registro."
+        },
+        {
+          "nome": "ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "ModifiedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que fez a última alteração."
+        }
+      ]
+    },
+    {
+      "id": "_MobileLineProfile",
+      "apelido": "Perfil no LINE",
+      "familia": "chat",
+      "status": "parcial",
+      "resumo": "Perfil da pessoa no LINE, em um único campo. A confirmar: só aparece em um diagrama da comunidade, de 2023.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ],
+      "campos": [
+        {
+          "nome": "AddressId",
+          "tipo": "Text(100)",
+          "descricao": "Código da pessoa no LINE."
+        },
+        {
+          "nome": "Profile",
+          "tipo": "Text",
+          "descricao": "Conteúdo do perfil."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação do registro."
+        },
+        {
+          "nome": "CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que criou o registro."
+        },
+        {
+          "nome": "ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "ModifiedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que fez a última alteração."
+        }
+      ]
+    },
+    {
+      "id": "_MobileLineProfileAttribute",
+      "apelido": "Dados do perfil no LINE",
+      "familia": "chat",
+      "status": "parcial",
+      "resumo": "Dados do perfil da pessoa no LINE. A confirmar: só aparece em um diagrama da comunidade, de 2023.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ],
+      "campos": [
+        {
+          "nome": "AddressId",
+          "tipo": "Text(100)",
+          "descricao": "Código da pessoa no LINE."
+        },
+        {
+          "nome": "DisplayName",
+          "tipo": "Text(200)",
+          "descricao": "Nome exibido."
+        },
+        {
+          "nome": "PictureUrl",
+          "tipo": "Text(200)",
+          "descricao": "Endereço da foto."
+        },
+        {
+          "nome": "StatusMessage",
+          "tipo": "Text(200)",
+          "descricao": "Mensagem de status."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação do registro."
+        },
+        {
+          "nome": "CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que criou o registro."
+        },
+        {
+          "nome": "ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "ModifiedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que fez a última alteração."
+        }
+      ]
+    },
+    {
+      "id": "_MobileLineSubscription",
+      "apelido": "Inscrições do LINE",
+      "familia": "chat",
+      "status": "parcial",
+      "resumo": "Inscrição de cada endereço do LINE em um canal. A confirmar: só aparece em um diagrama da comunidade, de 2023.",
+      "escopo": "A confirmar: nenhuma fonte informa",
+      "retencao": "A confirmar: nenhuma fonte informa",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ],
+      "campos": [
+        {
+          "nome": "AddressId",
+          "tipo": "Text(100)",
+          "descricao": "Código da pessoa no LINE."
+        },
+        {
+          "nome": "ChannelId",
+          "tipo": "Text(100)",
+          "descricao": "Código do canal LINE."
+        },
+        {
+          "nome": "IsSubscribed",
+          "tipo": "Boolean",
+          "descricao": "Se a pessoa está inscrita."
+        },
+        {
+          "nome": "CreatedDate",
+          "tipo": "Date",
+          "descricao": "Data de criação do registro."
+        },
+        {
+          "nome": "CreatedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que criou o registro."
+        },
+        {
+          "nome": "ModifiedDate",
+          "tipo": "Date",
+          "descricao": "Data da última alteração."
+        },
+        {
+          "nome": "ModifiedBy",
+          "tipo": "Text",
+          "descricao": "Quem ou o que fez a última alteração."
+        }
+      ]
+    }
+  ],
+  "relacoes": [
+    {
+      "a": "_Sent",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Traz nome, assunto e remetente do envio. _Job só mostra envios da BU em que a consulta roda.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Open",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Traz nome, assunto e remetente do envio. _Job só mostra envios da BU em que a consulta roda.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Click",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Traz nome, assunto e remetente do envio. _Job só mostra envios da BU em que a consulta roda.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Bounce",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Traz nome, assunto e remetente do envio. _Job só mostra envios da BU em que a consulta roda.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Complaint",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Traz nome, assunto e remetente do envio. _Job só mostra envios da BU em que a consulta roda.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Unsubscribe",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Traz nome, assunto e remetente do envio. _Job só mostra envios da BU em que a consulta roda.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_FTAF",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Ligação mostrada por duas fontes da comunidade, não pela Salesforce.",
+      "fonte": [
+        "https://dataviews.pro/views/ftaf/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_Open",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ],
+        [
+          "ListID",
+          "ListID"
+        ],
+        [
+          "BatchID",
+          "BatchID"
+        ],
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Os quatro campos juntos identificam o mesmo envio para a mesma pessoa. Use IsUnique = 1 para contar só a primeira ocorrência.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_sent",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/snippets/sql-debugging-email-sends/"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_Click",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ],
+        [
+          "ListID",
+          "ListID"
+        ],
+        [
+          "BatchID",
+          "BatchID"
+        ],
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Os quatro campos juntos identificam o mesmo envio para a mesma pessoa. Use IsUnique = 1 para contar só a primeira ocorrência.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_sent",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/snippets/sql-debugging-email-sends/"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_Bounce",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ],
+        [
+          "ListID",
+          "ListID"
+        ],
+        [
+          "BatchID",
+          "BatchID"
+        ],
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Os quatro campos juntos identificam o mesmo envio para a mesma pessoa. Use IsUnique = 1 para contar só a primeira ocorrência.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_sent",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/snippets/sql-debugging-email-sends/"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_Unsubscribe",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ],
+        [
+          "ListID",
+          "ListID"
+        ],
+        [
+          "BatchID",
+          "BatchID"
+        ],
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Os quatro campos juntos identificam o mesmo envio para a mesma pessoa. Use IsUnique = 1 para contar só a primeira ocorrência.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_sent",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/sql/snippets/sql-debugging-email-sends/"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_Complaint",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ],
+        [
+          "ListID",
+          "ListID"
+        ],
+        [
+          "BatchID",
+          "BatchID"
+        ],
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Os quatro campos juntos identificam o mesmo envio para a mesma pessoa. Use IsUnique = 1 para contar só a primeira ocorrência.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_complaint"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_FTAF",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ],
+        [
+          "ListID",
+          "ListID"
+        ],
+        [
+          "BatchID",
+          "BatchID"
+        ],
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "A confirmar: só o dataviews.pro diz que _FTAF usa essas quatro chaves, e o exemplo de ligação dele usa outra combinação.",
+      "fonte": [
+        "https://dataviews.pro/views/ftaf/",
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_ftaf.htm&type=5"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Traz email e situação da pessoa. Em BU filha, pode ser preciso usar Ent._Subscribers.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Open",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Traz email e situação da pessoa. Em BU filha, pode ser preciso usar Ent._Subscribers.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Click",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Traz email e situação da pessoa. Em BU filha, pode ser preciso usar Ent._Subscribers.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Bounce",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Traz email e situação da pessoa. Em BU filha, pode ser preciso usar Ent._Subscribers.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Complaint",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Traz email e situação da pessoa. Em BU filha, pode ser preciso usar Ent._Subscribers.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_Unsubscribe",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Traz email e situação da pessoa. Em BU filha, pode ser preciso usar Ent._Subscribers.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_ListSubscribers",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Traz email e situação da pessoa. Em BU filha, pode ser preciso usar Ent._Subscribers.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_BusinessUnitUnsubscribes",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Traz email e situação da pessoa. Em BU filha, pode ser preciso usar Ent._Subscribers.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_EnterpriseAttribute",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "_SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Traz os atributos de perfil da pessoa. O campo começa com sublinhado só em _EnterpriseAttribute.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/"
+      ]
+    },
+    {
+      "a": "_FTAF",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberKey",
+          "SubscriberKey"
+        ]
+      ],
+      "observacao": "Ligação mostrada por duas fontes da comunidade, não pela Salesforce.",
+      "fonte": [
+        "https://dataviews.pro/views/ftaf/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_ListSubscribers",
+      "pares": [
+        [
+          "ListID",
+          "ListID"
+        ],
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Descobre o nome da lista e a situação atual da pessoa nela. O guia do Mateusz Dąbrowski e um diagrama da comunidade ligam por ListID; o dataviews.pro usa os dois campos, o que evita multiplicar linhas.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_listsubscribers",
+        "https://dataviews.pro/views/listsubscribers/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_Unsubscribe",
+      "b": "_ListSubscribers",
+      "pares": [
+        [
+          "ListID",
+          "ListID"
+        ],
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Descobre o nome da lista e a situação atual da pessoa nela. O guia do Mateusz Dąbrowski e um diagrama da comunidade ligam por ListID; o dataviews.pro usa os dois campos, o que evita multiplicar linhas.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_listsubscribers",
+        "https://dataviews.pro/views/listsubscribers/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_ReconcilableDispositionView",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobId",
+          "JobID"
+        ]
+      ],
+      "observacao": "A confirmar: nenhuma fonte mostra esta ligação, e o tipo diverge (JobId é texto na documentação oficial, JobID é número). Valeria só para email (Channel = 0).",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_reconcilable_disposition.htm&type=5"
+      ]
+    },
+    {
+      "a": "_ReconcilableDispositionView",
+      "b": "_Sent",
+      "pares": [
+        [
+          "JobId",
+          "JobID"
+        ],
+        [
+          "SubscriberKey",
+          "SubscriberKey"
+        ],
+        [
+          "SubscriberId",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "Vale só para email (Channel = 0). A confirmar: só o dataviews.pro mostra esta ligação, e o tipo diverge (JobId é texto na documentação oficial, JobID é número).",
+      "fonte": [
+        "https://dataviews.pro/views/sent/",
+        "https://dataviews.pro/views/reconcilabledispositionview/"
+      ]
+    },
+    {
+      "a": "_ReconcilableDispositionView",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberKey",
+          "SubscriberKey"
+        ]
+      ],
+      "observacao": "A confirmar: só o dataviews.pro mostra esta ligação.",
+      "fonte": [
+        "https://dataviews.pro/views/reconcilabledispositionview/"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_JourneyActivity",
+      "pares": [
+        [
+          "TriggererSendDefinitionObjectID",
+          "JourneyActivityObjectID"
+        ]
+      ],
+      "observacao": "Descobre qual atividade de jornada enviou o email, sem passar por _Job. A documentação oficial afirma a correspondência. Vale só para email.",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_journey_activity.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journeyactivity"
+      ]
+    },
+    {
+      "a": "_Open",
+      "b": "_JourneyActivity",
+      "pares": [
+        [
+          "TriggererSendDefinitionObjectID",
+          "JourneyActivityObjectID"
+        ]
+      ],
+      "observacao": "Descobre qual atividade de jornada enviou o email, sem passar por _Job. A documentação oficial afirma a correspondência. Vale só para email.",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_journey_activity.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journeyactivity"
+      ]
+    },
+    {
+      "a": "_Click",
+      "b": "_JourneyActivity",
+      "pares": [
+        [
+          "TriggererSendDefinitionObjectID",
+          "JourneyActivityObjectID"
+        ]
+      ],
+      "observacao": "Descobre qual atividade de jornada enviou o email, sem passar por _Job. A documentação oficial afirma a correspondência. Vale só para email.",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_journey_activity.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journeyactivity"
+      ]
+    },
+    {
+      "a": "_Bounce",
+      "b": "_JourneyActivity",
+      "pares": [
+        [
+          "TriggererSendDefinitionObjectID",
+          "JourneyActivityObjectID"
+        ]
+      ],
+      "observacao": "Descobre qual atividade de jornada enviou o email, sem passar por _Job. A documentação oficial afirma a correspondência. Vale só para email.",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_journey_activity.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journeyactivity"
+      ]
+    },
+    {
+      "a": "_Job",
+      "b": "_JourneyActivity",
+      "pares": [
+        [
+          "TriggererSendDefinitionObjectID",
+          "JourneyActivityObjectID"
+        ]
+      ],
+      "observacao": "Descobre qual atividade de jornada gerou o envio. Vale só para email. As duas tabelas são limitadas à BU.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journeyactivity"
+      ]
+    },
+    {
+      "a": "_JourneyActivity",
+      "b": "_Journey",
+      "pares": [
+        [
+          "VersionID",
+          "VersionID"
+        ]
+      ],
+      "observacao": "Ligue por VersionID, nunca por JourneyID: com JourneyID só viriam as atividades da primeira versão.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journey"
+      ]
+    },
+    {
+      "a": "_AutomationInstance",
+      "b": "_AutomationActivityInstance",
+      "pares": [
+        [
+          "AutomationInstanceID",
+          "AutomationInstanceID"
+        ]
+      ],
+      "observacao": "Uma execução da automação tem várias atividades. A execução pode vir repetida, uma linha por email de aviso.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_automationinstance",
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_automation_instance.htm&type=5"
+      ]
+    },
+    {
+      "a": "_AutomationActivityInstance",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Só funciona para atividades de envio de email.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_automationactivityinstance"
+      ]
+    },
+    {
+      "a": "_SMSMessageTracking",
+      "b": "_Journey",
+      "pares": [
+        [
+          "JBDefinitionID",
+          "VersionID"
+        ]
+      ],
+      "observacao": "JBDefinitionID guarda a versão da jornada, não a jornada.",
+      "fonte": [
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_sms_message_tracking.htm&type=5",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journey"
+      ]
+    },
+    {
+      "a": "_SMSMessageTracking",
+      "b": "_JourneyActivity",
+      "pares": [
+        [
+          "JBActivityID",
+          "ActivityID"
+        ]
+      ],
+      "observacao": "Não funciona para atividades de SMS criadas antes de outubro de 2020.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/system-data-views/#_journeyactivity",
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/#_smsmessagetracking"
+      ]
+    },
+    {
+      "a": "_SMSMessageTracking",
+      "b": "_SMSSubscriptionLog",
+      "pares": [
+        [
+          "Mobile",
+          "MobileNumber"
+        ],
+        [
+          "KeywordID",
+          "SubscriptionDefinitionID"
+        ]
+      ],
+      "observacao": "Liga a mensagem à inscrição do mesmo número na mesma palavra-chave. O guia do Mateusz Dąbrowski mostra as duas ligações em separado; aqui estão juntas para não multiplicar linhas.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/"
+      ]
+    },
+    {
+      "a": "_SMSMessageTracking",
+      "b": "_UndeliverableSMS",
+      "pares": [
+        [
+          "Mobile",
+          "MobileNumber"
+        ]
+      ],
+      "observacao": "Liga pelo número de celular, que pode ser compartilhado por mais de uma pessoa.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/"
+      ]
+    },
+    {
+      "a": "_SMSMessageTracking",
+      "b": "_MobileAddress",
+      "pares": [
+        [
+          "Mobile",
+          "_MobileNumber"
+        ]
+      ],
+      "observacao": "Liga pelo número de celular, que pode ser compartilhado por mais de uma pessoa. _MobileAddress não tem suporte da Salesforce.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/"
+      ]
+    },
+    {
+      "a": "_SMSMessageTracking",
+      "b": "_MobileSubscription",
+      "pares": [
+        [
+          "Mobile",
+          "_MobileNumber"
+        ]
+      ],
+      "observacao": "Liga pelo número de celular, que pode ser compartilhado por mais de uma pessoa. O guia do Mateusz Dąbrowski diz que o número é a chave comum das tabelas de SMS. Prefira _SMSSubscriptionLog.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/"
+      ]
+    },
+    {
+      "a": "_SMSMessageTracking",
+      "b": "_SubscriberSMS",
+      "pares": [
+        [
+          "Mobile",
+          "MobileNumber"
+        ]
+      ],
+      "observacao": "O guia do Mateusz Dąbrowski diz que o número é a chave comum das tabelas de SMS, mas _SubscriberSMS fica vazia: esta ligação não traz nada.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/"
+      ]
+    },
+    {
+      "a": "_MobileAddress",
+      "b": "_SMSSubscriptionLog",
+      "pares": [
+        [
+          "_MobileNumber",
+          "MobileNumber"
+        ]
+      ],
+      "observacao": "Liga pelo número de celular, que pode ser compartilhado por mais de uma pessoa. O guia do Mateusz Dąbrowski diz que o número é a chave comum das tabelas de SMS.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/"
+      ]
+    },
+    {
+      "a": "_MobileAddress",
+      "b": "_UndeliverableSMS",
+      "pares": [
+        [
+          "_MobileNumber",
+          "MobileNumber"
+        ]
+      ],
+      "observacao": "Liga pelo número de celular, que pode ser compartilhado por mais de uma pessoa. O guia do Mateusz Dąbrowski diz que o número é a chave comum das tabelas de SMS.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/"
+      ]
+    },
+    {
+      "a": "_MobileAddress",
+      "b": "_MobileSubscription",
+      "pares": [
+        [
+          "_MobileNumber",
+          "_MobileNumber"
+        ]
+      ],
+      "observacao": "Liga pelo número de celular, que pode ser compartilhado por mais de uma pessoa. As duas tabelas não têm suporte da Salesforce.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/"
+      ]
+    },
+    {
+      "a": "_SMSSubscriptionLog",
+      "b": "_UndeliverableSMS",
+      "pares": [
+        [
+          "MobileNumber",
+          "MobileNumber"
+        ]
+      ],
+      "observacao": "Liga pelo número de celular, que pode ser compartilhado por mais de uma pessoa. O guia do Mateusz Dąbrowski diz que o número é a chave comum das tabelas de SMS.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-connect-data-views/"
+      ]
+    },
+    {
+      "a": "_SMSMessageTracking",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberKey",
+          "SubscriberKey"
+        ]
+      ],
+      "observacao": "SubscriberKey pode vir vazio em _SMSMessageTracking, e quem só recebe SMS pode não estar em _Subscribers. A confirmar: só o dataviews.pro mostra esta ligação direta.",
+      "fonte": [
+        "https://dataviews.pro/views/smsmessagetracking/"
+      ]
+    },
+    {
+      "a": "_SMSSubscriptionLog",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberKey",
+          "SubscriberKey"
+        ]
+      ],
+      "observacao": "A confirmar: só o dataviews.pro mostra esta ligação. Quando o número é de mais de uma pessoa ou não tem cadastro, SubscriberKey traz um texto de aviso e não casa.",
+      "fonte": [
+        "https://dataviews.pro/views/smssubscriptionlog/",
+        "https://help.salesforce.com/s/articleView?id=mktg.mc_as_data_view_sms_subscription_log.htm&type=5"
+      ]
+    },
+    {
+      "a": "_MobileAddress",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "_ContactID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "A confirmar: só a comunidade confirma, com teste publicado. Há relato de que os valores só batem em certos cadastros. Sem suporte da Salesforce.",
+      "fonte": [
+        "https://salesforce.stackexchange.com/questions/169146",
+        "https://salesforce.stackexchange.com/questions/171255"
+      ]
+    },
+    {
+      "a": "_PushAddress",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "_ContactID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "A confirmar: três respostas da comunidade confirmam, e um relato diz que os valores não existiam em _Subscribers. Nem o guia do Mateusz Dąbrowski nem a Salesforce documentam. _ContactID é texto e SubscriberID é número: pode ser preciso CAST.",
+      "fonte": [
+        "https://salesforce.stackexchange.com/questions/406246",
+        "https://salesforce.stackexchange.com/questions/276337",
+        "https://salesforce.stackexchange.com/questions/327712",
+        "https://salesforce.stackexchange.com/questions/312757"
+      ]
+    },
+    {
+      "a": "_PushAddress",
+      "b": "_MobileAddress",
+      "pares": [
+        [
+          "_ContactID",
+          "_ContactID"
+        ]
+      ],
+      "observacao": "Liga o aparelho ao celular da mesma pessoa. _ContactID é texto em _PushAddress e número em _MobileAddress: o guia do Mateusz Dąbrowski recomenda CAST.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-push-data-views/#_pushaddress"
+      ]
+    },
+    {
+      "a": "_PushAddress",
+      "b": "_PushTag",
+      "pares": [
+        [
+          "_DeviceID",
+          "_DeviceID"
+        ],
+        [
+          "_APID",
+          "_APID"
+        ]
+      ],
+      "observacao": "Use os dois campos juntos: a etiqueta pertence ao aparelho em um aplicativo.",
+      "fonte": [
+        "https://mateuszdabrowski.pl/docs/salesforce/marketing-cloud-engagement/config/mobile-push-data-views/#_pushtag"
+      ]
+    },
+    {
+      "a": "_SocialNetworkImpressions",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Ligação mostrada por duas fontes da comunidade, não pela Salesforce.",
+      "fonte": [
+        "https://dataviews.pro/views/socialnetworkimpressions/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_SocialNetworkTracking",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberKey",
+          "SubscriberKey"
+        ]
+      ],
+      "observacao": "Ligação mostrada por duas fontes da comunidade, não pela Salesforce.",
+      "fonte": [
+        "https://dataviews.pro/views/socialnetworktracking/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_SurveyResponse",
+      "b": "_Job",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ]
+      ],
+      "observacao": "Ligação mostrada por duas fontes da comunidade, não pela Salesforce.",
+      "fonte": [
+        "https://dataviews.pro/views/surveyresponse/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_SurveyResponse",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "SubscriberKey",
+          "SubscriberKey"
+        ]
+      ],
+      "observacao": "Ligação mostrada por duas fontes da comunidade, não pela Salesforce.",
+      "fonte": [
+        "https://dataviews.pro/views/surveyresponse/",
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_Sent",
+      "b": "_SurveyResponse",
+      "pares": [
+        [
+          "JobID",
+          "JobID"
+        ],
+        [
+          "ListID",
+          "ListID"
+        ],
+        [
+          "BatchID",
+          "BatchID"
+        ],
+        [
+          "SubscriberID",
+          "SubscriberID"
+        ]
+      ],
+      "observacao": "A confirmar: os quatro campos existem nas duas tabelas, mas a única fonte que mostra esta ligação usa outra combinação, com um campo que não existe em _SurveyResponse.",
+      "fonte": [
+        "https://dataviews.pro/views/surveyresponse/"
+      ]
+    },
+    {
+      "a": "_ChatMessagingSubscription",
+      "b": "_MobileAddress",
+      "pares": [
+        [
+          "_MobileNumber",
+          "_MobileNumber"
+        ]
+      ],
+      "observacao": "A confirmar: só o dataviews.pro mostra esta ligação.",
+      "fonte": [
+        "https://dataviews.pro/views/chatmessagingsubscription/"
+      ]
+    },
+    {
+      "a": "_ChatMessagingSubscription",
+      "b": "_MobileSubscription",
+      "pares": [
+        [
+          "_MobileNumber",
+          "_MobileNumber"
+        ]
+      ],
+      "observacao": "A confirmar: só o dataviews.pro mostra esta ligação.",
+      "fonte": [
+        "https://dataviews.pro/views/chatmessagingsubscription/"
+      ]
+    },
+    {
+      "a": "_MobileAddressApplication",
+      "b": "_MobileAddress",
+      "pares": [
+        [
+          "_ContactID",
+          "_ContactID"
+        ],
+        [
+          "_MobileNumber",
+          "_MobileNumber"
+        ]
+      ],
+      "observacao": "A confirmar: os campos têm o mesmo nome nas duas tabelas, mas nenhuma fonte mostra esta ligação.",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_MobileLineAddressContactSubscriptionView",
+      "b": "_MobileLineOrphanContactView",
+      "pares": [
+        [
+          "ContactID",
+          "ContactID"
+        ],
+        [
+          "AddressID",
+          "AddressID"
+        ]
+      ],
+      "observacao": "A confirmar: só o dataviews.pro mostra esta ligação.",
+      "fonte": [
+        "https://dataviews.pro/views/mobilelineaddresscontactsubscriptionview/"
+      ]
+    },
+    {
+      "a": "_MobileLineAddressContactSubscriptionView",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "ContactKey",
+          "SubscriberKey"
+        ]
+      ],
+      "observacao": "A confirmar: só o dataviews.pro mostra esta ligação.",
+      "fonte": [
+        "https://dataviews.pro/views/mobilelineaddresscontactsubscriptionview/"
+      ]
+    },
+    {
+      "a": "_MobileLineOrphanContactView",
+      "b": "_Subscribers",
+      "pares": [
+        [
+          "ContactKey",
+          "SubscriberKey"
+        ]
+      ],
+      "observacao": "A confirmar: só o dataviews.pro mostra esta ligação.",
+      "fonte": [
+        "https://dataviews.pro/views/mobilelineorphancontactview/"
+      ]
+    },
+    {
+      "a": "_MobileLineAddressContactSubscriptionView",
+      "b": "_MobileAddress",
+      "pares": [
+        [
+          "ContactID",
+          "_ContactID"
+        ]
+      ],
+      "observacao": "A confirmar: só o dataviews.pro mostra esta ligação.",
+      "fonte": [
+        "https://dataviews.pro/views/mobilelineaddresscontactsubscriptionview/"
+      ]
+    },
+    {
+      "a": "_MobileLineAddressContact",
+      "b": "_MobileLineAddress",
+      "pares": [
+        [
+          "AddressId",
+          "AddressId"
+        ]
+      ],
+      "observacao": "A confirmar: só o diagrama da comunidade mostra esta ligação.",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_MobileLineAddress",
+      "b": "_MobileLineProfile",
+      "pares": [
+        [
+          "AddressId",
+          "AddressId"
+        ]
+      ],
+      "observacao": "A confirmar: só o diagrama da comunidade mostra esta ligação.",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_MobileLineAddress",
+      "b": "_MobileLineProfileAttribute",
+      "pares": [
+        [
+          "AddressId",
+          "AddressId"
+        ]
+      ],
+      "observacao": "A confirmar: só o diagrama da comunidade mostra esta ligação.",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_MobileLineAddress",
+      "b": "_MobileLineSubscription",
+      "pares": [
+        [
+          "AddressId",
+          "AddressId"
+        ]
+      ],
+      "observacao": "A confirmar: só o diagrama da comunidade mostra esta ligação.",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    },
+    {
+      "a": "_MobileLineAddressContact",
+      "b": "_MobileAddress",
+      "pares": [
+        [
+          "ContactID",
+          "_ContactID"
+        ]
+      ],
+      "observacao": "A confirmar: só o diagrama da comunidade mostra esta ligação.",
+      "fonte": [
+        "https://dbdiagram.io/d/5ff259ed80d742080a34e3c3"
+      ]
+    }
+  ]
+}

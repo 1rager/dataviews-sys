@@ -1,0 +1,36 @@
+/* A largura que conta é a desta área, não a da janela: o painel lateral pode estar aberto ao lado. */
+/* position: relative segura os textos de leitor de tela (absolutos) dentro da área que rola. */
+.tabelas { position: relative; container-type: inline-size; }
+.tabelas-grade { display: grid; grid-template-columns: 312px minmax(0, 1fr); align-items: start; gap: 0 var(--esp-6); max-width: 1280px; padding: 0 var(--esp-6) 0 0; }
+.tabelas-lateral { position: sticky; top: 0; display: flex; flex-direction: column; height: calc(100dvh - var(--topo)); padding: var(--esp-5) 0 0 var(--esp-4); border-right: 1px solid var(--linha); }
+.tabelas-lateral .campo-busca { padding-right: var(--esp-4); }
+.tabelas-resumo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); padding-right: var(--esp-4); }
+.tabelas-total { padding: var(--esp-2) 0; color: var(--cinza-700); font: var(--tipo-apoio); }
+.tabelas-pular { display: none; }
+.tabelas-indice { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: var(--esp-5); border-top: 1px solid var(--linha); font: var(--tipo-corpo); }
+.tabelas-indice ul { padding: 0; list-style: none; }
+.tabelas-indice ul { padding-bottom: var(--esp-2); }
+.tabelas-indice li button { display: flex; flex-direction: column; width: 100%; min-height: var(--alvo); padding: var(--esp-1) var(--esp-2) var(--esp-1) calc(var(--esp-3) + 26px); border: 0; border-left: 3px solid transparent; background: none; text-align: left; overflow-wrap: anywhere; transition: background-color var(--dur-toque) var(--ease-move), border-left-color var(--dur-rapida) var(--ease-move); }
+.tabelas-indice li button:hover { background: var(--sup-afundada); }
+.tabelas-indice li button:active { background: var(--cinza-200); }
+.tabelas-indice li button:focus-visible { outline-offset: -3px; }
+.tabelas-indice li button[aria-current] { border-left-color: var(--laranja); background: var(--laranja-fundo); font-weight: var(--peso-medio); }
+.tabelas-indice .apelido { color: inherit; font: var(--tipo-apoio); }
+.tabelas-mono { font: var(--tipo-codigo); color: var(--cinza-700); }
+
+.tabelas-detalhe { min-width: 0; padding: var(--esp-5) 0 var(--esp-8); }
+.tabelas-nada { display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-3); }
+
+/* Com a janela estreita, o topo do site passa a ocupar duas linhas. */
+@media (max-width: 900px) { .tabelas-lateral { height: calc(100dvh - 102px); } }
+
+@container (max-width: 760px) {
+  .tabelas-grade { display: block; padding: 0 var(--esp-4); }
+  .tabelas-lateral { z-index: 5; height: auto; margin: 0 calc(-1 * var(--esp-4)); padding: var(--esp-3) var(--esp-4); border-right: 0; border-bottom: 1px solid var(--linha); background: var(--sup-cartao); }
+  .tabelas-lateral .campo-busca { padding-right: 0; }
+  .tabelas-lateral .campo-busca-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabelas-total { padding: var(--esp-1) 0; }
+  .tabelas-pular { display: block; }
+  .tabelas-indice { display: none; }
+  .tabelas-detalhe { padding-top: var(--esp-4); }
+}

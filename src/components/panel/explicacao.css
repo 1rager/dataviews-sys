@@ -1,0 +1,64 @@
+/* Explicação de uma tabela: a mesma no painel do mapa e na aba Tabelas. Nomes com prefixo dt- (detalhe da tabela). */
+.dt { display: flex; flex-direction: column; gap: var(--esp-5); min-width: 0; font: var(--tipo-corpo); }
+.dt-painel { padding: var(--esp-4); gap: var(--esp-4); }
+.dt-topo { display: flex; flex-direction: column; gap: var(--esp-3); }
+.dt-pagina .dt-topo { flex-direction: row; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--esp-3) var(--esp-5); }
+.dt-nomes { min-width: 0; }
+.dt-titulo { font: var(--tipo-pagina); overflow-wrap: anywhere; }
+.dt-titulo:focus { outline: none; }
+.dt-titulo .selo { vertical-align: 4px; }
+.dt-tecnico { margin-top: var(--esp-1); font: var(--tipo-codigo); color: var(--cinza-700); overflow-wrap: anywhere; }
+.dt-familia { font-family: var(--fonte-texto); }
+.dt-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
+.dt-resumo { max-width: 68ch; }
+.dt-parcial { max-width: 68ch; padding: var(--esp-3); border-radius: var(--raio-1); background: var(--sup-afundada); }
+.dt .quadro-corpo { display: flex; flex-direction: column; gap: var(--esp-1); }
+
+.dt-secao { display: flex; flex-direction: column; gap: var(--esp-3); }
+.dt-secao > h3 { font: var(--tipo-categoria); }
+.dt-contagem { font: var(--tipo-apoio); color: var(--cinza-700); }
+.dt-perguntas { display: flex; flex-direction: column; padding: 0; list-style: none; }
+.dt-pergunta { display: block; width: 100%; min-height: var(--alvo); padding: var(--esp-2) var(--esp-3); border: 0; border-top: 1px solid var(--linha); background: none; text-align: left; font: var(--tipo-corpo); text-decoration: underline; text-decoration-color: var(--cinza-500); text-underline-offset: 3px; transition: background-color var(--dur-toque) var(--ease-move), text-decoration-color var(--dur-toque) var(--ease-move); }
+.dt-perguntas li:last-child .dt-pergunta { border-bottom: 1px solid var(--linha); }
+.dt-pergunta:hover { background: var(--sup-afundada); text-decoration-color: currentColor; }
+.dt-pergunta:active { background: var(--cinza-200); }
+
+/* Campos: a explicação em português é a coluna principal; o nome técnico e o tipo ficam à direita. */
+.dt-campos { padding: 0; list-style: none; border-top: 2px solid var(--preto); }
+.dt-campos li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem) 9rem; gap: var(--esp-1) var(--esp-4); padding: var(--esp-3) 0; border-bottom: 1px solid var(--linha); overflow-wrap: anywhere; }
+.dt-campo-desc { font: var(--tipo-corpo); }
+.dt-campo-nome code { font: var(--tipo-codigo); }
+.dt-campo-tipo { font: var(--tipo-apoio); }
+.dt-campo-tec { display: block; font: var(--tipo-codigo); color: var(--cinza-700); }
+.dt-campo-obs { grid-column: 1 / -1; padding-left: var(--esp-3); border-left: 2px solid var(--cinza-300); color: var(--cinza-700); font: var(--tipo-apoio); }
+.dt-mais { align-self: flex-start; }
+.dt-painel .dt-campos li { grid-template-columns: minmax(0, 1fr) auto; }
+.dt-painel .dt-campo-desc { grid-column: 1 / -1; }
+.dt-painel .dt-campo-tipo { text-align: right; }
+.dt-painel .dt-campo-tec { display: inline; margin-left: var(--esp-2); }
+@container (max-width: 700px) {
+  .dt-campos li { grid-template-columns: minmax(0, 1fr) auto; }
+  .dt-campo-desc { grid-column: 1 / -1; }
+  .dt-campo-tipo { text-align: right; }
+  .dt-campo-tec { display: inline; margin-left: var(--esp-2); }
+}
+
+/* RotuloTabela: português em cima, dbo. e nome técnico em mono embaixo. */
+.rotulo-tabela { display: inline-flex; flex-direction: column; min-width: 0; text-align: left; }
+.rotulo-tabela-pt { font: var(--tipo-item); }
+.rotulo-tabela-mono { font: var(--tipo-codigo); color: var(--cinza-700); }
+
+/* Ligações em frases */
+.ligacao-frase { margin-top: var(--esp-1); }
+.ligacao-campo { font: var(--tipo-apoio); }
+.ligacao-abrir { display: inline-flex; min-height: var(--alvo); align-items: center; }
+
+/* Recolhível: a altura anima, o conteúdo fechado sai do Tab e da leitura. */
+.recolhivel { border-top: 1px solid var(--linha); }
+.recolhivel-titulo { display: flex; align-items: center; gap: var(--esp-2); width: 100%; min-height: var(--alvo); padding: var(--esp-2) 0; border: 0; background: none; text-align: left; font: var(--tipo-categoria); }
+.recolhivel-titulo:hover { text-decoration: underline; text-underline-offset: 3px; }
+.recolhivel-seta { flex: none; transition: transform var(--dur-rapida) var(--ease-move); }
+.recolhivel-titulo[data-panel-open] .recolhivel-seta { transform: rotate(90deg); }
+.recolhivel-painel { height: var(--collapsible-panel-height); overflow: hidden; transition: height var(--dur-media) var(--ease-move); }
+.recolhivel-painel[data-starting-style], .recolhivel-painel[data-ending-style] { height: 0; }
+.recolhivel-corpo { padding: 4px 4px var(--esp-4); }

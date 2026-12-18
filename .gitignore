@@ -1,0 +1,33 @@
+# Dependências e saídas de build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Resultados de testes
+test-results/
+playwright-report/
+coverage/
+
+# Testes: não são necessários para o site rodar
+e2e/
+src/**/*.test.ts
+src/**/*.test.tsx
+src/**/ajudantes-de-teste.ts
+playwright.config.ts
+
+# Documentação interna: só o README vai para o repositório
+*.md
+!README.md
+
+# Editor, sistema e ferramentas locais
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Variáveis de ambiente e logs
+.env
+.env.*
+*.log
+npm-debug.log*

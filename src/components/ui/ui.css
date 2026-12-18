@@ -1,0 +1,80 @@
+.aviso-copia-texto { padding: 8px 12px; border-radius: var(--raio); background: var(--preto); color: var(--branco); font: var(--tipo-apoio); }
+.aviso-copia-falha { background: var(--branco); color: var(--erro); border: 1px solid var(--erro); }
+
+.selo.selo-confirmar { border-style: dashed; }
+.nome-tabela { overflow-wrap: anywhere; }
+.nome-tabela-dbo { color: var(--cinza-700); font-weight: var(--peso-normal); }
+.botao.botao-escolhido { background: var(--laranja-fundo); border-color: var(--laranja-texto); }
+.botao.botao-escolhido:hover { background: var(--laranja-fundo-hover); }
+.texto-apoio { font: var(--tipo-apoio); color: var(--cinza-700); }
+
+.campo-busca { display: block; }
+.campo-busca-rotulo { display: block; margin-bottom: 4px; font: var(--tipo-rotulo); }
+
+/* O "x" nativo vem azul no Chrome, fora da paleta. */
+.campo-texto::-webkit-search-cancel-button { filter: grayscale(1) brightness(0.3); cursor: pointer; }
+
+.fontes { display: flex; flex-direction: column; gap: 4px; padding: 0; list-style: none; font: var(--tipo-apoio); }
+
+.ligacoes { padding: 0; list-style: none; }
+.ligacoes > li { padding: 10px 0; border-top: 1px solid var(--cinza-200); }
+.ligacoes > li:last-child { padding-bottom: 0; }
+.ligacao-abrir { min-height: 28px; padding: 0; border: 0; background: none; font: var(--tipo-rotulo); text-align: left; text-decoration: underline; text-decoration-color: var(--cinza-500); text-underline-offset: 3px; }
+.ligacao-abrir:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.ligacao-pares { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 2px; padding: 0; list-style: none; font: var(--tipo-apoio); }
+.ligacao-pares li { overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .ligacao-abrir { min-height: 44px; }
+  .fontes a { display: inline-flex; align-items: center; min-height: 44px; }
+  .fontes { gap: 0; }
+}
+.apelido { display: block; color: var(--cinza-700); font: var(--tipo-apoio); overflow-wrap: anywhere; }
+h3 > .apelido, h2 > .apelido { margin-top: 2px; }
+.ligacoes-mais { margin-top: 4px; }
+
+/* Botao: só ícone (o nome acessível vem do aria-label) */
+.botao-icone { padding: 0; min-width: var(--alvo); min-height: var(--alvo); border-color: transparent; }
+
+/* Quadro: aviso com barra preta, sem cor nova */
+.quadro { display: flex; gap: var(--esp-3); padding: var(--esp-3) var(--esp-4); border-left: 3px solid var(--preto); border-radius: 0 var(--raio-1) var(--raio-1) 0; background: var(--sup-afundada); }
+.quadro-icone { flex: none; margin-top: 3px; }
+.quadro-titulo { font: var(--tipo-item); }
+.quadro-corpo { font: var(--tipo-apoio); max-width: 68ch; }
+
+/* ChipTabela */
+.chip-tabela { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 32px; padding: 0 var(--esp-2) 0 var(--esp-3); border: 1px solid var(--laranja-texto); border-radius: var(--raio-pilula); background: var(--laranja-fundo); font: var(--tipo-rotulo); transition: background-color var(--dur-toque) var(--ease-move); }
+.chip-tabela:hover { background: var(--laranja-fundo-hover); }
+.chip-tabela-nome { font: var(--tipo-item); }
+.chip-tabela-tecnico { font: var(--tipo-codigo); color: var(--cinza-700); }
+.chip-tabela-remover { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--raio-pilula); background: none; transition: background-color var(--dur-toque) var(--ease-move), transform var(--dur-toque) var(--ease-move); }
+.chip-tabela-remover:active { transform: scale(0.9); }
+.chip-tabela-remover:hover { background: var(--laranja-fundo-hover); }
+@media (pointer: coarse) { .chip-tabela-remover { width: var(--alvo); height: var(--alvo); margin: -8px -8px -8px 0; } }
+
+/* Termo: palavra do glossário com popover */
+.termo { padding: 0; border: 0; background: none; font: inherit; color: inherit; transition: text-decoration-color var(--dur-toque) var(--ease-move); text-decoration: underline dotted var(--cinza-700); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.termo:hover { text-decoration-style: solid; }
+.termo-posicao { z-index: var(--z-camada); }
+.termo-popup { max-width: min(320px, calc(100vw - 16px)); padding: var(--esp-3) var(--esp-4); border: 1px solid var(--linha); border-radius: var(--raio-2); background: var(--sup-cartao); box-shadow: var(--sombra-flutuante); transform-origin: var(--transform-origin); transition: opacity var(--dur-rapida) var(--ease-sai), transform var(--dur-rapida) var(--ease-sai); }
+.termo-popup[data-starting-style], .termo-popup[data-ending-style] { opacity: 0; transform: scale(0.96); }
+.termo-popup[data-open] { transition-timing-function: var(--ease-entra); }
+.termo-titulo { font: var(--tipo-item); }
+.termo-texto { margin-top: var(--esp-1); font: var(--tipo-apoio); }
+
+/* Gaveta e folha */
+.gaveta-fundo { position: fixed; inset: 0; z-index: var(--z-gaveta); background: var(--veu); }
+.gaveta { position: fixed; z-index: var(--z-gaveta); display: flex; flex-direction: column; background: var(--sup-cartao); box-shadow: var(--sombra-flutuante); }
+.gaveta-direita { top: var(--topo); right: 0; bottom: 0; width: var(--gaveta); max-width: 100vw; border-left: 1px solid var(--linha); }
+.gaveta-baixo { left: 0; right: 0; bottom: 0; max-height: 88dvh; border-radius: var(--raio-2) var(--raio-2) 0 0; touch-action: none; }
+.gaveta-alca { align-self: center; width: 40px; height: 4px; margin-top: var(--esp-2); border-radius: var(--raio-pilula); background: var(--cinza-500); }
+.gaveta-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-3) var(--esp-4); border-bottom: 1px solid var(--linha); }
+.gaveta-titulo { font: var(--tipo-secao); }
+.gaveta-corpo { flex: 1; overflow: auto; padding: var(--esp-4); touch-action: pan-y; }
+
+/* Revela: entra e sai por altura e opacidade, sem empurrar o resto de um golpe (ver Presenca.tsx). */
+/* Revelar/ocultar: a margem negativa e o preenchimento se anulam; só ampliam a área recortada para o anel de foco não ser cortado.
+   `--revela-gap` (definido no pai que tem `gap`) faz o espaço do pai entrar junto com o bloco, em vez de pular. */
+.revela { overflow: hidden; margin: calc(-1 * var(--revela-gap, 0px)) -6px -6px; }
+.revela-pilha { display: flex; flex-direction: column; gap: 8px; }
+.revela-dentro { min-width: 0; padding: var(--revela-gap, 0px) 6px 6px; }
+.aviso-copia-texto { margin: 0; }

@@ -1,0 +1,65 @@
+.app { height: 100dvh; display: flex; flex-direction: column; }
+.pular { position: absolute; left: 12px; top: 8px; transform: translateY(-200%); z-index: 50; padding: 10px 14px; background: var(--preto); color: var(--branco); }
+.pular:focus { transform: none; }
+.topo { flex: none; min-height: var(--topo); display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 0 16px; border-bottom: 1px solid var(--cinza-300); background: var(--branco); }
+.topo-titulo { font: var(--tipo-corpo); white-space: nowrap; }
+.topo-titulo span { font-weight: var(--peso-forte); padding-right: 10px; margin-right: 6px; border-right: 3px solid var(--laranja); }
+.topo-abas { display: flex; align-self: stretch; flex: 1 1 auto; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.topo-abas button { flex: none; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; border-top: 3px solid transparent; background: none; font: var(--tipo-rotulo); color: var(--cinza-700); transition: color var(--dur-toque) var(--ease-move), background-color var(--dur-toque) var(--ease-move); }
+.topo-abas button:hover { color: var(--preto); background-color: var(--sup-afundada); }
+.topo-abas button:active { background-color: var(--cinza-200); }
+.topo-abas button[aria-selected='true'] { color: var(--preto); border-bottom-color: var(--preto); }
+.topo-abas button:focus-visible { outline-offset: -4px; }
+/* Indicador que desliza entre as abas: a aba escolhida vira a âncora e o traço acompanha. Sem suporte, vale a borda de cima. */
+@supports (anchor-name: --a) and (position-anchor: --a) {
+  .topo-abas { position: relative; }
+  .topo-abas button[aria-selected='true'] { anchor-name: --aba-ativa; border-bottom-color: transparent; }
+  .topo-abas::after {
+    content: ''; position: absolute; position-anchor: --aba-ativa; left: anchor(left); right: anchor(right); bottom: 0; height: 3px; background: var(--preto);
+    transition: left var(--dur-media) var(--ease-move), right var(--dur-media) var(--ease-move);
+  }
+}
+.aba-curta { display: none; }
+.topo-acoes { flex: none; display: flex; align-items: center; gap: var(--esp-2); }
+.topo-busca { min-height: var(--alvo); }
+.topo-busca .tecla { margin-left: var(--esp-1); color: var(--cinza-700); }
+.topo-consulta { flex: none; min-height: var(--alvo); }
+.topo-consulta[aria-expanded='true'] { background: var(--cinza-200); }
+.contador { display: inline-block; min-width: 22px; padding: 0 6px; border-radius: 999px; background: var(--laranja); color: var(--sobre-laranja); font: var(--tipo-rotulo); text-align: center; font-variant-numeric: tabular-nums; }
+.corpo { flex: 1; min-height: 0; display: flex; position: relative; }
+.principal { flex: 1; min-width: 0; display: flex; }
+.conteudo { flex: 1; min-width: 0; overflow: auto; position: relative; }
+.conteudo:focus { outline: none; }
+.conteudo-diagrama { overflow: hidden; position: relative; }
+@media (max-width: 900px) {
+  .topo { flex-wrap: wrap; gap: 0 12px; padding-top: 8px; }
+  .topo-titulo { flex: 1; font: var(--tipo-rotulo); font-weight: var(--peso-normal); white-space: normal; }
+  .topo-abas { order: 3; flex-basis: calc(100% + 32px); margin: 4px -16px 0; min-height: 44px; border-top: 1px solid var(--cinza-200); }
+}
+@media (max-width: 560px) {
+  .aba-longa { display: none; }
+  .aba-curta { display: inline; }
+  .topo-abas button { flex: 1 0 auto; min-height: 44px; padding: 0 8px; }
+}
+
+/* Troca de aba: só o conteúdo some e entra, e o topo fica parado. O mapa (React Flow) nunca vira figura à parte. */
+.conteudo { view-transition-name: conteudo; }
+.react-flow, .react-flow * { view-transition-name: none; }
+::view-transition-old(conteudo) { animation: sai-aba var(--dur-rapida) var(--ease-sai) both; }
+::view-transition-new(conteudo) { animation: entra-de-baixo var(--dur-media) var(--ease-entra) both; }
+@keyframes sai-aba { to { opacity: 0; } }
+@media (max-width: 560px) {
+  .topo-busca-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .topo-busca-tecla { display: none; }
+  .topo-busca { min-width: var(--alvo); padding: 0; }
+}
+@media (pointer: coarse) { .topo-busca-tecla { display: none; } }
+.topo-tema { flex: none; min-width: var(--alvo); min-height: var(--alvo); padding: 0; }
+/* No celular o botão de tema vai para o fim da linha das abas, para o topo não crescer. */
+@media (max-width: 560px) {
+  .topo-acoes { display: contents; }
+  .topo-busca, .topo-consulta { order: 2; }
+  .topo-abas { order: 3; flex: 1 1 calc(100% - 41px); flex-basis: calc(100% - 41px); margin-right: 0; }
+  .topo-abas button { padding: 0 5px; }
+  .topo-tema { order: 4; margin-top: 4px; }
+}
