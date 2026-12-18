@@ -127,7 +127,7 @@
           "nome": "_SubscriberID",
           "tipo": "Number",
           "descricao": "Número interno e único do assinante.",
-          "observacao": "É a única tabela de assinantes em que este campo começa com sublinhado. As outras colunas são os atributos de perfil da conta. A confirmar: quais existem na conta da Evolua."
+          "observacao": "É a única tabela de assinantes em que este campo começa com sublinhado. As outras colunas são os atributos de perfil da conta. Quais existem depende da sua conta."
         }
       ]
     },

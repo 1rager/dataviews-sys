@@ -1,5 +1,5 @@
 :root {
-  /* Paleta da Evolua: laranja, preto e cinza. Laranja significa sempre "escolhido por você". */
+  /* Paleta: laranja, preto e cinza. Laranja significa sempre "escolhido por você". */
   --laranja: #ed7d31;
   --laranja-hover: #f29150;
   --laranja-texto: #a3460b; /* laranja para texto e traço fino sobre branco (contraste AA) */

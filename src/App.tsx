@@ -58,7 +58,7 @@ export function App() {
         Ir para o conteúdo
       </a>
       <header className="topo">
-        <h1 className="topo-titulo"><span>Evolua</span> Mapa de dados do Marketing Cloud</h1>
+        <h1 className="topo-titulo"><span>OMNIZE</span> Mapa de dados do Marketing Cloud</h1>
         <div className="topo-abas" role="tablist" aria-label="Seções" onKeyDown={aoTeclar}>
           {ABAS.map((a, i) => (
             <button

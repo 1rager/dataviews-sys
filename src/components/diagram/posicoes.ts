@@ -1,6 +1,6 @@
 import type { Ponto } from './layout';
 
-const CHAVE = 'evolua-mapa-posicoes';
+const CHAVE = 'mapa-posicoes';
 
 /** Só as caixas que a pessoa moveu. Sem armazenamento disponível, o mapa segue no layout automático. */
 export function lerPosicoes(): Record<string, Ponto> {

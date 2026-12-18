@@ -1,6 +1,6 @@
 # Data Views do Marketing Cloud
 
-Site interno que explica as **system data views** do Salesforce Marketing Cloud Engagement (SFMC) para quem não é técnico e **monta consultas SQL** a partir das tabelas escolhidas. A interface é toda em português do Brasil.
+Site que explica as **system data views** do Salesforce Marketing Cloud Engagement (SFMC) para quem não é técnico e **monta consultas SQL** a partir das tabelas escolhidas. A interface é toda em português do Brasil.
 
 O site **não se conecta ao Marketing Cloud**: ele só gera o texto da consulta para copiar e colar numa SQL Query Activity do Automation Studio.
 
@@ -60,6 +60,17 @@ npm run preview   # serve dist/ em http://localhost:4173 para conferir
 ```
 
 A pasta `dist/` é um **site estático**, com caminhos relativos. Pode ser publicado em qualquer servidor ou subpasta, sem backend.
+
+### Na Cloudflare
+
+O `wrangler.jsonc` publica `dist/` como site estático (Workers Static Assets), sem código de Worker:
+
+```bash
+npm run build
+npx wrangler deploy
+```
+
+Os cabeçalhos de segurança (CSP, HSTS e outros) ficam em `public/_headers` e vão junto no build. O CSP libera o script inline de tema do `index.html` pelo hash: se esse script mudar, recalcule o hash.
 
 ## Scripts
 
